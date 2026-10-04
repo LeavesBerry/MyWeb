@@ -9,7 +9,7 @@ const pageModules = import.meta.glob('../pages/*.vue');
 const preloadedPageComponents = new Map();
 
 export const ROOTPATH = window.location.origin;
-export const SERVERPATH = "http://localhost:5000";
+export const SERVERPATH = "http://leavesberry.top";
 
 /**
  * 预加载 /:page 对应的真实页面组件。

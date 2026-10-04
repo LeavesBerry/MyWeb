@@ -1,13 +1,14 @@
 <template>
 	<div class="slide-page">
 		<div class="home-page">
-			<Logo logo-class="home-logo" :width="logoSize" :height="logoSize"></Logo>
-			<div class="home-divider" id="home-d1"></div>
-			<div id="home-icon-box">
+			<div id="home-decoration-box">
+				<Logo logo-class="home-logo" :width="logoSize" :height="logoSize"></Logo>
+				<span v-for="index in 6" class="home-star none-select" :id="`home-s${index}`"
+				:key="index">✦</span>
 			</div>
+			<div class="home-divider" id="home-d1"></div>
 			<div class="home-divider" id="home-d2"></div>
-			<span v-for="index in 6" class="home-star none-select" :id="`home-s${index}`"
-			:key="index">✦</span>
+			
 		</div>
 	</div>
 </template>
@@ -22,21 +23,31 @@ const logoSize = ref(isPortrait.value ? '10vh' : '20vh')
 
 <style>
 .home-logo {
-	position: relative;
-	margin-top: calc(2vh + 8 * var(--design-vh));
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translateY(-50%) translateX(-50%);
 	user-select: none;
 	-webkit-user-select: none;
 }
 </style>
 <style scoped>
+#home-decoration-box {
+	position: absolute;
+	top: var(--navbar-height);
+	width: 100vw;
+	height: 30vh;
+}
+
 .home-divider {
 	width: 100vw;
+	height: 0;
 	border-top: 5px double var(--secondary-color);
 	position: relative;
 }
 
 #home-d1 {
-	margin-top: 0;
+	margin-top: calc(30vh + var(--navbar-height));
 }
 
 #home-d2 {
@@ -45,7 +56,8 @@ const logoSize = ref(isPortrait.value ? '10vh' : '20vh')
 
 .home-star {
 	position:absolute;
-	top: calc(8.7vh + 8 * var(--design-vh));
+	top: 50%;
+	transform: translateY(-50%);
 	font-size: 6vh;
 	color: var(--secondary-color);
 }
@@ -85,18 +97,6 @@ const logoSize = ref(isPortrait.value ? '10vh' : '20vh')
 @media (min-width: 1px) and (orientation: portrait) {
 	#home-s2,#home-s6{
 		opacity: 0;
-	}
-	#home-d1 {
-		margin-top: 4vh;
-	}
-	.home-star {
-		position:absolute;
-		top: calc(7.7vh + var(--navbar-height));
-		font-size: 3.5vh;
-	}
-	.home-logo {
-		margin-top: calc(5vh + var(--navbar-height));
-		transform: scale(1.8);
 	}
 }
 

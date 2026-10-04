@@ -15,7 +15,7 @@ from exceptions import APIError
 router = APIRouter()
 
 @router.post("/api/submitFeedBack")
-@limiter.limit("1/24hours")
+@limiter.limit("1/1second")
 async def submit_feedback(request: Request, 
         data: FeedBackRequest, 
         db: Session = Depends(get_db),

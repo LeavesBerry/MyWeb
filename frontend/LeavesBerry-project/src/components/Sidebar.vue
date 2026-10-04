@@ -78,7 +78,7 @@ function handleItemClick(sn, type) {
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.sidebar-config-text {
-        font-size: calc(2.7 * var(--design-vh, 4.57px));
+        font-size: calc(3 * var(--design-vh, 4.57px));
         letter-spacing: 2.5px;
     }
 }

@@ -6,6 +6,7 @@
                     <input class="border-up" v-model="nameInputValue" placeholder="请输入名称 | 8字以内"
                     maxlength="8">
                     <button class="border-down" @click="changeName">更改名称</button>
+                    <div class="blank"></div>
                 </div>
             </div>
             <div class="item-box" v-if="currentContent == 'bio'">
@@ -21,10 +22,11 @@
                         <button class="gener-bio-button border-down" id="line-gener-bio-button"
                         @click="bioModule.generBio('lines')">从台词中选取</button>
                     </div>
+                    <div class="blank"></div>
                 </div>
             </div>
             <div class="item-box" v-if="currentContent == 'avatar'">
-                <div class="item change-box">
+                <div class="item change-box" :ref="el => avatarState.avatarChangeBoxRef = el">
                     <label class="border-up" id="avatar-input">
                         <span id="docu-name">
                             {{ avatarState.avatarFile ? `已选择: ${avatarState.avatarFile.name} | 点击更改` : "点击选择文件" }}
@@ -43,7 +45,8 @@
                             v-if="avatarState.avatarFile">•{{ item }}</p>
                         </div>
 
-                        <div v-if="avatarState.originImgUrl" id="preview-box" :ref="el => avatarState.previewRef = el">
+                        <div v-if="avatarState.originImgUrl" id="preview-box" :ref="el => avatarState.previewRef = el"
+                            :style="{ width: `${avatarState.avatarChangeBoxWidth * 0.8}px`}">
                             <img :src="avatarState.originImgUrl" :ref="el => avatarState.imgRef = el" id="origin-img" draggable="false" @load="avatarModule.initCropBox">
                             <div id="crop-box" :style="avatarModule.cropBoxStyle" @mousedown="avatarModule.startMove">
                                 <div v-for="handle in avatarState.handles" :key="handle" :class="['handle', handle]"
@@ -53,7 +56,7 @@
                         </div>
                     </div>
 
-                    <div class="space"></div>
+                    <div class="blank"></div>
                 </div>
 
             </div>
@@ -65,6 +68,7 @@
                     v-model="passwordInputValue" placeholder="请输入密码"
                     maxlength="40">
                     <button class="border-down" @click="changeEmail">更改邮箱</button>
+                    <div class="blank"></div>
                 </div>
             </div>
             <div class="item-box" v-if="currentContent == 'logout'"></div>
@@ -80,7 +84,7 @@ import { ref, reactive, onUnmounted, onMounted } from 'vue'
 import Sidebar from '../components/Sidebar.vue'
 import {
     apiRequest, userState, disposeReturn, showTips, currentSidebarConfig,
-    updatePersistFields, persistConfig
+    updatePersistFields, persistConfig, debounce
 } from '../utils/index.js'
 
 const setTypeList = [
@@ -95,9 +99,12 @@ const currentContent = ref('')
 // ------------------------------
 // 头像处理
 // ------------------------------
+
 const avatarState = reactive({
     avatarFile: null,
     originImgUrl: '',
+    avatarChangeBoxRef: null,
+    avatarChangeBoxWidth: 0,
     imgRef: null,
     previewRef: null,
     tipList: [
@@ -247,6 +254,12 @@ const avatarModule = {
         avatarState.originImgUrl = URL.createObjectURL(file)
     },
 
+    updatePreviewBoxWidth() {
+        if (avatarState.avatarChangeBoxRef) {
+            avatarState.avatarChangeBoxWidth = avatarState.avatarChangeBoxRef.clientWidth
+        }
+    },
+
     revokeOriginImgUrl() {
         if (!avatarState.originImgUrl) return
 
@@ -303,7 +316,7 @@ const avatarModule = {
         const res = await apiRequest.changeAvatar(blob)
         if (!disposeReturn(res)) {
             const updateRes = updatePersistFields(userState, { avatarUrl: res.avatar_url }, persistConfig)
-            if (updateRes.skipped) {
+            if (updateRes.skipped.length > 0) {
                 console.warn(updateRes.skipped)
             }
         }
@@ -429,10 +442,13 @@ function switchDirContent(sn, type) {
 onMounted(() => {
     currentSidebarConfig.value = 0
     currentContent.value = "name"
+    avatarModule.updatePreviewBoxWidth()
+    window.addEventListener('resize', debounce(avatarModule.updatePreviewBoxWidth, 150))
 })
 
 onUnmounted(() => {
     avatarModule.dispose()
+    window.removeEventListener('resize', debounce(avatarModule.updatePreviewBoxWidth, 150))
 })
 </script>
 
@@ -448,29 +464,34 @@ onUnmounted(() => {
 #crop-area {
     position: relative;
     margin-top: calc(8 * var(--design-vh));
+    width: 70vw;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 }
 
 #preview-box {
     position: relative;
-    width: 600px;
-    margin-top: 20px;
+
+    margin-top: 80px;
     overflow: hidden;
     display: flex;
     justify-content: center;
-    align-items: center;
     border: 3px solid var(--secondary-color);
 }
 
 #crop-tip-box {
     margin-top: calc(-1 * var(--design-vh));
-    width: calc(70vw - 620px);
-    text-align: left;
+    width: 70vw;
+    height: 40px;
+    text-align: center;
 }
 
 #crop-tip {
     white-space: pre-line;
     word-break: break-all;
     word-wrap: break-word;
+    padding: 0 10px;
     color: var(--secondary-color);
     font-size: 16px;
     font-weight: 400;
@@ -490,7 +511,6 @@ onUnmounted(() => {
     box-sizing: border-box;
     cursor: move;
 }
-
 
 .handle {
     position: absolute;
@@ -552,13 +572,7 @@ onUnmounted(() => {
 }
 
 #avatar-input {
-    height: calc(8 * var(--design-vh));
-    flex-direction: column;
-    text-align: center;
-}
-
-#avatar-input::placeholder {
-    text-align: center;
+    padding: 0 5px;
 }
 
 #avatar-input input {
@@ -573,13 +587,9 @@ onUnmounted(() => {
     color: var(--secondary-color);
     font-weight: 600;
     font-family: 'Harmony';
-}
-
-.space {
-    margin-top: 10px;
-    width: 100vw;
-    height: 10vh;
-    background:none;
+    word-break: break-all;
+    word-wrap: break-word;
+    white-space: pre-line;
 }
 
 .change-box {
@@ -593,7 +603,8 @@ onUnmounted(() => {
 
 .border-up,.border-down {
     width: 65vw;
-	height: calc(8 * var(--design-vh));
+	min-height: calc(8 * var(--design-vh));
+    height: auto;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
 	line-height: calc(8 * var(--design-vh));
@@ -620,7 +631,7 @@ onUnmounted(() => {
 }
 
 .border-down::placeholder,.border-up::placeholder,#password-input::placeholder {
-    font-size: calc(4 * var(--design-vh));
+    font-size: 20px;
 	color: var(--secondary-color);
     font-weight: 600;
 	font-family: 'Harmony';

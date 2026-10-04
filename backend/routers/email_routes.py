@@ -19,7 +19,7 @@ def email_detail_cache_key(user_id: int, email_index: int) -> str:
     return 
 
 @router.get("/api/getAllEmailInfo")
-#@limiter.limit("5/60minute")
+@limiter.limit("1/1second")
 async def get_all_email_info(request: Request, db: Session = Depends(get_db), 
                              user_id: int = Depends(get_current_user("user_id"))):
     cache_key = cache.build_key("email", "list", user_id)

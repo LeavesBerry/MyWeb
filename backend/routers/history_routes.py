@@ -44,7 +44,7 @@ def submit_visit_list(request: Request,
 
 
 @router.post("/api/getHistory")
-@limiter.limit("10/1minutes")
+@limiter.limit("1/1second")
 def get_history(request: Request, 
     db: Session = Depends(get_db),
     user_id: int = Depends(get_current_user("user_id")),

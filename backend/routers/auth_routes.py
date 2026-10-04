@@ -57,7 +57,7 @@ async def send_code(request: Request, data: SendCodeRequest, db: Session = Depen
     )
     if res:
         return JSONResponse({"msg": "验证码已发送"})
-    return JSONResponse({"msg": f"验证码发送失败,因为:{det}"})
+    raise APIError(f"验证码发送失败,因为:{det}")
 
 
 @router.post("/api/register")
@@ -67,7 +67,7 @@ async def register(request: Request, data: RegisterRequest, db: Session = Depend
 
     code_record = db.query(Code).filter(Code.user_email == data.user_email).first()
     if not code_record or code_record.code != data.code:
-        return JSONResponse("验证码错误")
+        raise APIError("验证码错误")
     if time.time() - code_record.create_time > 300:
         print(time.time(), code_record.create_time)
         db.delete(code_record)

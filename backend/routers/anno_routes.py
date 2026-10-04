@@ -13,7 +13,7 @@ from schemas import AnnoRequest
 router = APIRouter()
 
 @router.get("/api/getAllAnnoInfo")
-#@limiter.limit("5/60minute")
+@limiter.limit("1/1second")
 async def get_all_anno_info(request: Request, db: Session = Depends(get_db)):
     cache_key = cache.build_key("anno", "list")
 
