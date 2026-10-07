@@ -96,7 +96,7 @@ class Anno(Base):
     title = Column(String(255), default="公告", nullable=False)
     type = Column(String(10), default="other", nullable=False)
     desc = Column(String(25), default="未在本站详细注册的界面", nullable=False)
-    main_text = Column(Text(), nullable=False)
+    main_md = Column(Text(), nullable=False)
     anno_date = Column(Integer, nullable=False)
 
 
@@ -109,7 +109,7 @@ class Email(Base):
     title = Column(String(255), default="邮件", nullable=False)
     type = Column(String(10), default="other", nullable=False)
     desc = Column(String(25), default="未在本站详细注册的界面", nullable=False)
-    main_text = Column(Text(), nullable=False)
+    main_md = Column(Text(), nullable=False)
     email_date = Column(Integer, nullable=False)
 
 class Pages(Base):

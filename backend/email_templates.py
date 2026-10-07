@@ -8,7 +8,7 @@ VERIFYCODEHTML = """
 <body style="margin: 0; padding: 0; background-color: #f8f3e6; font-family: Microsoft YaHei, sans-serif;">
     <div style="max-width: 520px; margin: 40px auto; background-color: #FFF3d0; border-radius: 16px; padding: 36px 30px; box-shadow: 0 6px 22px rgba(58, 37, 26, 0.12);">
         <div style="text-align: center; margin-bottom: 30px;">
-            <h2 style="color: #3a251a; font-size: 24px; margin:0; letter-spacing: 1px;">❖ 叶果的工坊 ❖</h2>
+            <h2 style="color: #3a251a; font-size: 24px; margin:0; letter-spacing: 1px;">❖ 叶果的木屋 ❖</h2>
             <p style="color: #73b436; font-size: 14px; margin-top: 8px;">账号安全验证码</p >
         </div>
         <p style="color: #3a251a; font-size: 15px; line-height: 1.7; margin: 0 0 24px 0;">

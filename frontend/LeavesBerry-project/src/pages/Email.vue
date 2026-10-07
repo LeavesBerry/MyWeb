@@ -181,8 +181,9 @@ async function verifyEmail() {
 		else {
 			linkTypeList += " <非主流域名的网站> "
 		}
-		configModule.contentText = `该邮件中包含链接, 包括通向${linkTypeList}的链接, 请谨慎访问!\n\n` + 
-		configModule.contentText
+		configModule.contentHtml = `<p class="tip">该邮件中包含链接, 包括通向${linkTypeList}的链接, 
+			请谨慎访问!<br><br></p>` + 
+		configModule.contentHtml
 	}
 
 	isEmailVerifing = false

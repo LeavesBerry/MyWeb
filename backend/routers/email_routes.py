@@ -50,13 +50,13 @@ async def get_email_content(request: Request, data: EmailGetRequest,
 
     def load_email():
         item = (
-            db.query(Email.user_id ,Email.email_index, Email.title, Email.main_text, Email.desc)
+            db.query(Email.user_id ,Email.email_index, Email.title, Email.main_md, Email.desc)
             .filter(Email.email_index == data.id, Email.user_id == user_id)
             .first()
         )
         if not item:
             raise APIError("邮件不存在")
-        return {"main_text": item.main_text, "title": item.title, "desc": item.desc}
+        return {"main_md": item.main_md, "title": item.title, "desc": item.desc}
 
     result = cache.remember(cache_key, load_email, CACHE_TTL_LONG)
     return JSONResponse(result)
@@ -95,7 +95,7 @@ async def send_email(request: Request, data: EmailSendRequest,
     d = date.today()
 
     new_email = Email(user_id = recipient_id, email_index = recipient_info.last_email_index + 1, 
-                      title = data.email_title, main_text = data.email_text, 
+                      title = data.email_title, main_md = data.email_text, 
                       type = "user" if str(user_id) not in recipient_info.black_list else "blacker", 
                       desc = f'一封来自ID为{user_id}的用户的邮件',
                       email_date = d.year * 10000 + d.month * 100 + d.day)

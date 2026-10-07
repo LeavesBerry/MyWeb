@@ -65,6 +65,11 @@ export function useHashDetail(field) {
         }
     })
 
+    onUnmounted(async() => {
+        configModule.isContentExpanded = false;
+        configModule.isConfigClosed = false;
+    })
+
     const onPop = async() => {
         const hash = window.location.hash
         if(!hash || !hash.startsWith("#?config_index=")) {

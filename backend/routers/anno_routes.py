@@ -41,13 +41,13 @@ async def get_anno_content(request: Request, data: AnnoRequest, db: Session = De
 
     def load_anno():
         item = (
-            db.query(Anno.id, Anno.title, Anno.main_text, Anno.desc)
+            db.query(Anno.id, Anno.title, Anno.main_md, Anno.desc)
             .filter(Anno.id == data.id)
             .first()
         )
         if not item:
             raise APIError("公告不存在")
-        return {"main_text": item.main_text, "title": item.title, "desc": item.desc}
+        return {"main_md": item.main_md, "title": item.title, "desc": item.desc}
 
     result = cache.remember(cache_key, load_anno, CACHE_TTL_LONG)
     return JSONResponse(result)

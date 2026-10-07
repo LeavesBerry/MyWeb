@@ -5,6 +5,9 @@ import { navbarModule } from "./navbar"
 import { apiRequest } from "./request";
 import { visitList } from "./route";
 import router from "../router";
+import MarkdownIt from 'markdown-it'
+import markdownItAttrs from 'markdown-it-attrs'
+import DOMPurify from 'dompurify'
 
 
 const fieldTypeConfig = {
@@ -13,13 +16,25 @@ const fieldTypeConfig = {
     "Music": "music"
 }
 
+function disposeMarkDown(md) {
+    const mdPraser = new MarkdownIt().use(markdownItAttrs)
+    let mdHtml = ''
+    try {
+        const rawHtml = mdPraser.render(md)
+        mdHtml = DOMPurify.sanitize(rawHtml)
+        return mdHtml
+    } catch (e) {
+        return `<p class="tip>内容获取失败<br>由于:${e}</p>`
+    }
+}
+
 export const configModule = reactive({
     isContentExpanded: false,
     isConfigClosed: false,
     contentTitle: "",
     contentType: "",
     contentDesc: "",
-    contentText: "",
+    contentHtml: "",
     contentId: null,
 
     expandContainer() {
@@ -58,15 +73,16 @@ export const configModule = reactive({
             let contentCache = sessionStorage.getItem(`${field}_content_cache_${id}`)
             if (!contentCache) {
                 const res = await api.post(`/api/get${field}Content`, { id: id });
-                this.contentText = res.data.main_text;
+                this.contentHtml = disposeMarkDown(res.data.main_md);
                 this.contentId = id;
-                pageState.currentTitle = this.contentTitle = res.data.title;
+                this.contentTitle = res.data.title;
+                pageState.currentTitle = '叶果的木屋 | ' + this.contentTitle;
                 pageState.currentDesc = this.contentDesc = res.data.desc;
                 pageState.currentType = this.contentType = fieldTypeConfig[field] ?? "other";        
                 
                 sessionStorage.setItem(`${field}_content_cache_${id}`, 
                     JSON.stringify({
-                        contentText: this.contentText,
+                        contentMd: res.data.main_md,
                         contentTitle: this.contentTitle,
                         contentDesc: res.data.desc,
                         currentType: fieldTypeConfig[field] ?? "other"
@@ -74,16 +90,16 @@ export const configModule = reactive({
             }
             else {
                 contentCache = JSON.parse(contentCache)
-                console.log(contentCache)
-                this.contentText = contentCache.contentText
+                this.contentHtml = disposeMarkDown(contentCache.contentMd);
                 this.contentId = id;
-                pageState.currentTitle = this.contentTitle = contentCache.contentTitle;
+                this.contentTitle = contentCache.contentTitle;
+                pageState.currentTitle =  '叶果的木屋 | ' + this.contentTitle;
                 pageState.currentDesc = this.contentDesc = contentCache.contentDesc;
                 pageState.currentType = this.contentType = contentCache.contentType;
             }
         }
         else {
-            pageState.currentTitle = this.currentTitle;
+            pageState.currentTitle =  '叶果的木屋 | ' +  this.currentTitle;
             pageState.currentDesc = this.currentDesc;
             pageState.currentType = this.currentType;
         }

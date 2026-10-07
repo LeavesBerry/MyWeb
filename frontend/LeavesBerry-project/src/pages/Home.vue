@@ -7,6 +7,12 @@
 				:key="index">✦</span>
 			</div>
 			<div class="home-divider" id="home-d1"></div>
+			<div id="home-link-box">
+				<div class="home-link none-select" v-for="item in linkList" :key="item.index">
+					<span class="home-link-label">•{{ item.label }}•</span>
+					<img class="home-link-icon" :src="`/icon/${item.typeKey}.png`">
+				</div>
+			</div>
 			<div class="home-divider" id="home-d2"></div>
 			
 		</div>
@@ -19,6 +25,14 @@ import { ref } from 'vue';
 import { isPortrait } from '../utils/index.js';
 
 const logoSize = ref(isPortrait.value ? '10vh' : '20vh')
+
+const linkList = [
+	{ index: 0, typeKey: "mcMod", label: "模 组" },
+	{ index: 1, typeKey: "music", label: "音 乐" },
+	{ index: 2, typeKey: "essay", label: "文 章" },
+	{ index: 3, typeKey: "note" , label: "随 笔" },
+	{ index: 4, typeKey: "drawLot", label: "占 卜"} 
+]
 </script>
 
 <style>
@@ -100,25 +114,57 @@ const logoSize = ref(isPortrait.value ? '10vh' : '20vh')
 	}
 }
 
-#home-icon-box {
+#home-link-box {
+	position: absolute;
+	top: calc(30vh + var(--navbar-height) + 5px);
+	left: 0;
+	height: 37vh;
 	width: 100vw;
-	height: 6vh;
-	position: relative;
-	margin-top: 2.5vh;
 	display: flex;
-	justify-items: center;
 	justify-content: center;
-}
- 
-.home-icon {
-	height: 40vh;
-	width: auto;
-	margin: 0 calc(2 * var(--design-vh, 4.57px));
-	display: flex;
-	transition: scale 0.3s ease;	
+	align-items: center;
+	overflow-x: auto;
+	
 }
 
-.home-icon:hover {
-	transform: scale(1.05);
+.home-link {
+	cursor: pointer;
+	background: var(--primary-color);
+	border-left: 3px double var(--secondary-color);
+	border-right: 3px double var(--secondary-color);
+	border-top: 10px solid var(--secondary-color);
+	border-bottom: 10px solid var(--secondary-color);
+	box-sizing: border-box;
+	box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
+	height: 90%;
+	width: 8vh;
+	margin: 0 15px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.home-link-label {
+	position: absolute;
+	top: 12%;
+	font-family:  monospace;
+	color: var(--secondary-color);
+	font-size: 4vh;
+	text-align: center;
+	writing-mode: vertical-rl;
+	text-orientation: upright;
+}
+
+.home-link-icon {
+	position: absolute;
+	top: 80%;
+	width: 3vh;
+}
+
+.home-link:hover {
+	border-top: 3px double var(--secondary-color);
+	border-bottom: 3px double var(--secondary-color);
+	transform: translateY(-3%);
+	transition: transform 0.1s ease;
 }
 </style>
