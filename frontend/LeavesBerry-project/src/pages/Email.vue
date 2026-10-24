@@ -22,10 +22,8 @@
 					<div class="item" v-for="item in currentConfig" :key="item.id"
 						@click="configModule.expandContent(item.id, 'Email')">
 						<p class="item-title">{{ item.title }}</p>
-						<p id="email-date">{{ Math.floor(item.email_date / 10000) }}年{{ Math.floor((item.email_date %
-							10000)
-							/
-							100) }}月{{ (item.email_date % 10000) % 100 }}日
+						<p id="email-date">{{ item.email_date.split('-')[0] }}年{{ item.email_date.split('-')[1]
+					 }}月{{ item.email_date.split('-')[2] }}日
 						</p>
 						<p class="item-desc" id="email-desc">
 							| {{ item.desc.length > 0 ? item.desc : '未知邮件' }}</p>
@@ -256,14 +254,14 @@ onUnmounted(() => {
 	font-size: calc(4 * var(--design-vh));
 	color: var(--secondary-color);
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 #email-title-input::placeholder {
 	font-size: calc(4 * var(--design-vh));
 	color: var(--secondary-color);
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 #recipient-input {
@@ -279,14 +277,14 @@ onUnmounted(() => {
 	font-size: calc(4 * var(--design-vh));
 	color: var(--secondary-color);
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 #recipient-input::placeholder {
 	font-size: calc(4 * var(--design-vh));
 	color: var(--secondary-color);
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 #main-text-input {
@@ -309,7 +307,7 @@ onUnmounted(() => {
     overflow-y: hidden;
     background-color: rgba(0, 0, 0, 0);
     font-weight: 400;
-	font-family: 'Harmony';
+	
     text-align: top;
     word-break: break-all;
     word-wrap: break-word;
@@ -320,7 +318,7 @@ onUnmounted(() => {
 	font-size: calc(4 * var(--design-vh));
 	color: var(--secondary-color);
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 #send-email-button {
@@ -334,7 +332,7 @@ onUnmounted(() => {
 	background: none;
 	font-size: calc(4 * var(--design-vh));
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 	color: var(--secondary-color);
 	cursor: pointer;
 }
@@ -351,7 +349,7 @@ onUnmounted(() => {
 	color: #4a4030;
     font-size: 15px;
     font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 #write-email-box {

@@ -97,7 +97,7 @@ onMounted(() => {
     font-size: calc(4 * var(--design-vh));
     color: var(--secondary-color);
     font-weight: 400;
-    font-family: 'Harmony';
+    
     position: absolute;
     top: 55%;
     left: 7%;
@@ -137,7 +137,7 @@ onMounted(() => {
     font-size: calc(4 * var(--design-vh));
     color: var(--secondary-color);
     font-weight: 400;
-    font-family: 'Harmony';
+    
     position: relative;
     top: 0;
     left: 7%;
@@ -153,7 +153,7 @@ onMounted(() => {
     border: none;
     font-size: calc(10 * var(--design-vh));
     font-weight: 600;
-    font-family: 'Harmony';
+    
     color: var(--secondary-color);
 }
 

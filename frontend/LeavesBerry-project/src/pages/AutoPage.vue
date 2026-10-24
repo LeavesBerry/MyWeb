@@ -29,7 +29,7 @@ export default {
     margin-top: calc(50vh - 52px);
     font-size: 20px;
     font-weight: 400;
-    font-family: 'Harmony';
+    
     color: var(--secondary-color);
 }
 </style>

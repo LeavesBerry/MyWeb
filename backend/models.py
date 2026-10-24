@@ -97,7 +97,7 @@ class Anno(Base):
     type = Column(String(10), default="other", nullable=False)
     desc = Column(String(25), default="未在本站详细注册的界面", nullable=False)
     main_md = Column(Text(), nullable=False)
-    anno_date = Column(Integer, nullable=False)
+    anno_date = Column(Date, nullable=False)
 
 
 class Email(Base):
@@ -110,7 +110,7 @@ class Email(Base):
     type = Column(String(10), default="other", nullable=False)
     desc = Column(String(25), default="未在本站详细注册的界面", nullable=False)
     main_md = Column(Text(), nullable=False)
-    email_date = Column(Integer, nullable=False)
+    email_date = Column(Date, nullable=False)
 
 class Pages(Base):
     __tablename__ = "pages"

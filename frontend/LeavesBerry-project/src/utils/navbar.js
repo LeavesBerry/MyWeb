@@ -1,6 +1,6 @@
 import { nextTick} from "vue"
 import { apiRequest, disposeReturn, getCollClientId } from "./request"
-import { showTips, copyText, createQRCode, du, readLocalArray, sleep } from "./base"
+import { showTips, copyText, createQRCode, du, readLocalArray, sleep, isPortrait } from "./base"
 import { pageState, updatePageInfo } from "./page"
 import { cmdHandler } from "./cmd"
 import { userState } from "./user"
@@ -393,7 +393,7 @@ export const navbarModule = {
         pageState.isShareClosed = !pageState.isShareClosed
         if (!pageState.isShareClosed) {
             pageState.shareStyle = {
-                width: du(9),
+                width: isPortrait ? du(9) : du(13.5),
                 paddingLeft: du(1.1),
                 paddingRight: du(1.1),
                 display: "flex",

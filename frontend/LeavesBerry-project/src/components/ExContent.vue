@@ -50,7 +50,7 @@ import { configModule, du } from '../utils';
     font-size: calc(8 * var(--design-vh));
     color: var(--secondary-color);
     font-weight: 800;
-    font-family: 'Harmony';
+    
     padding-top: calc(6 * var(--design-vh));
     padding-bottom: calc(6 * var(--design-vh));
 }
@@ -86,7 +86,7 @@ import { configModule, du } from '../utils';
     font-size: 20px;
     font-weight: 400;
     line-height: 1.7;
-    font-family: 'Harmony';
+    
     color: var(--secondary-color);
 }
 

@@ -158,26 +158,9 @@
 
       <!-- 导航栏复古纹样：纯线条 SVG，不遮挡搜索框和功能按钮 -->
       <div class="navbar-decoration" aria-hidden="true">
-        <svg class="navbar-ornament" viewBox="0 0 1000 80" preserveAspectRatio="none">
+        <svg class="navbar-ornament-1" viewBox="0 0 1000 80" preserveAspectRatio="none">
           <path class="ornament-line ornament-line--soft" d="M8 5H992 M8 75H992" />
           <path class="ornament-line" d="M18 9H982 M18 71H982" />
-
-          <g class="ornament-corner ornament-corner--left">
-            <path d="M8 5L23 5L34 16L46 5H77L87 15L98 5H124" />
-            <path d="M8 75L23 75L34 64L46 75H77L87 65L98 75H124" />
-
-            <path d="M47 9L56 18L66 9M47 71L56 62L66 71" />
-            <path d="M74 9L83 18L92 9M74 71L83 62L92 71" />
-          </g>
-
-          <g class="ornament-corner ornament-corner--right" transform="translate(1000 0) scale(-1 1)">
-            <path d="M8 5L23 5L34 16L46 5H77L87 15L98 5H124" />
-            <path d="M8 75L23 75L34 64L46 75H77L87 65L98 75H124" />
-
-            <path d="M47 9L56 18L66 9M47 71L56 62L66 71" />
-            <path d="M74 9L83 18L92 9M74 71L83 62L92 71" />
-          </g>
-
           <g class="ornament-mid">
             <path d="M310 40H388 M612 40H690" />
             <path d="M215 40H285 M715 40H785" />
@@ -201,7 +184,6 @@
             <path d="M534 40C525 46 520 50 511 51C517 46 520 42 520 38" />
             <path d="M451 40l7-6 7 6-7 6z M535 40l7-6 7 6-7 6z" />
           </g>
-
           <!-- 中央宝石简化为纯线条棱形 -->
           <g class="ornament-diamond">
             <path d="M500 17L523 40L500 63L477 40Z" />
@@ -209,6 +191,26 @@
             <path d="M500 29L511 40L500 51L489 40Z" />
             <path d="M500 17V23 M523 40H517 M500 63V57 M477 40H483" />
           </g>
+        </svg>
+        <svg class="navbar-ornament-2" viewBox="0 0 1000 80" preserveAspectRatio="none">
+          <g class="ornament-corner ornament-corner--left">
+            <path d="M8 5L23 5L34 16L46 5H77L87 15L98 5H124" />
+            <path d="M8 75L23 75L34 64L46 75H77L87 65L98 75H124" />
+
+            <path d="M47 9L56 18L66 9M47 71L56 62L66 71" />
+            <path d="M74 9L83 18L92 9M74 71L83 62L92 71" />
+          </g>
+        </svg>
+        <svg class="navbar-ornament-3" viewBox="0 0 1000 80" preserveAspectRatio="none">
+          <g class="ornament-corner ornament-corner--right" transform="translate(1000 0) scale(-1 1)">
+            <path d="M8 5L23 5L34 16L46 5H77L87 15L98 5H124" />
+            <path d="M8 75L23 75L34 64L46 75H77L87 65L98 75H124" />
+
+            <path d="M47 9L56 18L66 9M47 71L56 62L66 71" />
+            <path d="M74 9L83 18L92 9M74 71L83 62L92 71" />
+          </g>
+
+          
         </svg>
       </div>
 
@@ -348,7 +350,7 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue';
 import {
-  debounce, tip, onGlobalClick, useGoPage,
+  tip, onGlobalClick, useGoPage,
   navbarModule, menuModule, pageState, routeListener,
   userState, userModule, loginModule, startTimer
 } from './utils/index';

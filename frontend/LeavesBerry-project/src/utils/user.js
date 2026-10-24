@@ -10,6 +10,7 @@ import {
     updatePersistFields,
     removePersistFields
 } from "./persist"
+import { ROOTPATH } from "../router"
 
 const USER_INFO_UPDATED_AT_KEY = "userInfoUpdatedAt"
 const USER_INFO_CACHE_DURATION = 10 * 60 * 1000
@@ -20,7 +21,7 @@ const DEFAULT_USER_INFO = {
     userEmail: null,
     bio: "你好,世界!",
     userAccessToken: null,
-    avatarUrl: "/static/avatar/default_avatar_1.jpg",
+    avatarUrl: ROOTPATH + "/static/avatar/default_avatar_1.jpg",
     level: 0,
     xp: 0
 }

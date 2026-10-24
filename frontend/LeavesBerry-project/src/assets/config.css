@@ -13,7 +13,7 @@
     top: calc(38 * var(--design-vh));
     font-size: 20px;
     color: var(--secondary-color);
-    font-family: 'Harmony';
+    
     font-weight: 400;
     justify-content: center;
     align-items: center;
@@ -26,7 +26,7 @@
     position: relative;
     margin-top: calc(6 * var(--design-vh));
     display: flex;
-    border-radius: calc(6 * var(--design-vh));
+    border-radius: calc(2 * var(--design-vh));
     text-decoration: none;
     z-index: 2;
     -webkit-user-select: none;
@@ -45,7 +45,7 @@
     font-size: calc(6 * var(--design-vh));
     color: var(--secondary-color);
     font-weight: 800;
-    font-family: 'Harmony';
+    
     position: relative;
     top: 15%;
     left: 7%;
@@ -57,7 +57,7 @@
     font-size: calc(4 * var(--design-vh));
     color: var(--secondary-color);
     font-weight: 400;
-    font-family: 'Harmony';
+    
     position: absolute;
     top: 55%;
     left: 7%;
@@ -68,7 +68,7 @@
     font-size: 20px;
     color: var(--secondary-color);
     font-weight: 400;
-    font-family: 'Harmony';
+    
     justify-content: center;
     align-items: center;
     padding-top: calc(6 * var(--design-vh));

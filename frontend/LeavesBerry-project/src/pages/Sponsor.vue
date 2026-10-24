@@ -106,7 +106,7 @@ onUnmounted(() => {
     font-size: calc(8 * var(--design-vh, 4.57px));
     color: var(--secondary-color);
     font-weight: 800;
-    font-family: 'Harmony';
+    
     position: absolute;
     top: 20%;
     left: 8%;
@@ -133,7 +133,7 @@ onUnmounted(() => {
     height: 12px;
     font-size: 25px;
     font-weight: 600;
-    font-family: 'Harmony';
+    
     padding: 15px 0;
 }
 

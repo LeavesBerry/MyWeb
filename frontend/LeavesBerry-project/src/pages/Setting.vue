@@ -495,7 +495,7 @@ onUnmounted(() => {
     color: var(--secondary-color);
     font-size: 16px;
     font-weight: 400;
-    font-family: 'Harmony';
+    
 }
 
 #origin-img {
@@ -586,7 +586,7 @@ onUnmounted(() => {
     font-size: 20px;
     color: var(--secondary-color);
     font-weight: 600;
-    font-family: 'Harmony';
+    
     word-break: break-all;
     word-wrap: break-word;
     white-space: pre-line;
@@ -613,7 +613,7 @@ onUnmounted(() => {
 	font-size: calc(4 * var(--design-vh));
 	color: var(--secondary-color);
 	font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 .border-up {
@@ -634,7 +634,7 @@ onUnmounted(() => {
     font-size: 20px;
 	color: var(--secondary-color);
     font-weight: 600;
-	font-family: 'Harmony';
+	
 }
 
 </style>

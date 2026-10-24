@@ -33,7 +33,7 @@ async def get_all_email_info(request: Request, db: Session = Depends(get_db),
                 "type": item.type,
                 "desc": item.desc,
                 "id": item.email_index,
-                "email_date": item.email_date,
+                "email_date": item.email_date.isoformat(),
             }
             for item in emails
         ]
@@ -92,13 +92,11 @@ async def send_email(request: Request, data: EmailSendRequest,
     if not update_request_record(db, user_id, record, limit_field):
         raise APIError("邮件发送过于频繁")
 
-    d = date.today()
-
     new_email = Email(user_id = recipient_id, email_index = recipient_info.last_email_index + 1, 
                       title = data.email_title, main_md = data.email_text, 
                       type = "user" if str(user_id) not in recipient_info.black_list else "blacker", 
                       desc = f'一封来自ID为{user_id}的用户的邮件',
-                      email_date = d.year * 10000 + d.month * 100 + d.day)
+                      email_date = date.today())
 
     recipient_info.last_email_index += 1
 

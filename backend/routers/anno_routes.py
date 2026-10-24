@@ -1,3 +1,5 @@
+import json
+
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
@@ -25,7 +27,7 @@ async def get_all_anno_info(request: Request, db: Session = Depends(get_db)):
                 "type": item.type,
                 "desc": item.desc,
                 "id": item.id,
-                "anno_date": item.anno_date,
+                "anno_date": item.anno_date.isoformat(),
             }
             for item in annos
         ]

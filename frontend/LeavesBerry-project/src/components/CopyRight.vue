@@ -44,7 +44,7 @@ function expandCopyRightInfo() {
     bottom: 1%;
     color: #3a251a91;
     cursor: pointer;
-    font-family: 'Harmony';
+    
     font-weight: 600;
 }
 
@@ -61,7 +61,7 @@ function expandCopyRightInfo() {
 }
 
 .copyright-info {
-    font-family: 'Harmony';
+    
     font-weight: 600;
     color: var(--secondary-color);
     font-size: 20px;
