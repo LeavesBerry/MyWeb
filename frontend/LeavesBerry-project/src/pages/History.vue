@@ -73,10 +73,10 @@ onMounted(() => {
 </script>
 <style scoped>
 #history-box {
-    margin-top: calc(4 * var(--design-vh, 4.57px));
+    margin-top: 18.2px;
 }
 .item {
-    height: calc(20 * var(--design-vh));
+    height: 91.4px;
 }
 
 #history-url {
@@ -87,14 +87,14 @@ onMounted(() => {
 	width: auto;
 	display: flex;
 	z-index: 3;
-    font-size: calc(4 * var(--design-vh));
+    font-size: 18.3px;
     color: #5A191B;
 }
 
 #history-des {
     width: fit-content;
     height: auto;
-    font-size: calc(4 * var(--design-vh));
+    font-size: 18.3px;
     color: var(--secondary-color);
     font-weight: 400;
     
@@ -108,8 +108,8 @@ onMounted(() => {
     width: 90.5vw;
     height: auto;
     flex-direction: column;
-    padding-top: calc(1 * var(--design-vh));
-    padding-bottom: calc(2 * var(--design-vh));
+    padding-top: 4.6px;
+    padding-bottom: 9.1px;
     position: relative;
     margin-top: 0;
     display: flex;
@@ -123,18 +123,18 @@ onMounted(() => {
 }
 
 #history-page .textarea:first-child {
-    border-radius: calc(6 * var(--design-vh)) calc(6 * var(--design-vh)) 0 0;
+    border-radius: 27.2px 27.2px 0 0;
 }
 
 #history-page .textarea:last-child {
-    border-radius: 0 0 calc(6 * var(--design-vh)) calc(6 * var(--design-vh));
+    border-radius: 0 0 27.2px 27.2px;
     border-bottom: 1px solid var(--secondary-color);
 }
 
 #history-page .textarea-title {
     width: fit-content;
     height: auto;
-    font-size: calc(4 * var(--design-vh));
+    font-size: 18.3px;
     color: var(--secondary-color);
     font-weight: 400;
     
@@ -146,12 +146,12 @@ onMounted(() => {
 #history-page .textarea-button {
     position: absolute;
     right: 5%;
-    top: calc(-2 * var(--design-vh));
-    height: calc(10 * var(--design-vh));
+    top: -9.1px;
+    height: 45.7px;
     width: auto;
     background: none;
     border: none;
-    font-size: calc(10 * var(--design-vh));
+    font-size: 45.7px;
     font-weight: 600;
     
     color: var(--secondary-color);

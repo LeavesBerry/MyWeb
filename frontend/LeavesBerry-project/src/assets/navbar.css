@@ -19,61 +19,59 @@
 
 #search-input {
     position: fixed;
-    top: calc(1 * var(--design-vh, 4.57px));
+    top: 4.6px;
     left: 10vw;
     box-sizing: border-box;
-    padding: 0 calc(4 * var(--design-vh, 4.57px));
+    padding: 0 18.3px;
     width: 16vw;
-    height: calc(6 * var(--design-vh, 4.57px));
-    border: calc(0.5 * var(--design-vh, 4.57px)) solid var(--primary-color);
-    border-radius: calc(3 * var(--design-vh, 4.57px)) 0 0 calc(3 * var(--design-vh, 4.57px));
+    height: 27.4px;
+    border: 2.3px solid var(--primary-color);
+    border-radius: 13.7px 0 0 13.7px;
     background: rgba(0, 0, 0, 0);
     outline: none;
     color: var(--primary-color);
-    font-size: calc(3 * var(--design-vh, 4.57px));
+    font-size: 13.7px;
     transform-origin: right;
 }
-
 #search-input::placeholder {
     color: rgba(255, 243, 208, 0.5);
 }
 
 #search-button {
     position: fixed;
-    top: calc(1 * var(--design-vh, 4.57px));
-    left: calc(26vw - calc(0.5 * var(--design-vh, 4.57px)));
+    top: 4.6px;
+    left: calc(26vw - 2.3px);
     width: 40px;
-    height: calc(6 * var(--design-vh, 4.57px));
-    border: calc(0.5 * var(--design-vh, 4.57px)) solid var(--primary-color);
-    border-radius: 0 calc(3 * var(--design-vh, 4.57px)) calc(3 * var(--design-vh, 4.57px)) 0;
+    height: 27.4px;
+    border: 2.3px solid var(--primary-color);
+    border-radius: 0 13.7px 13.7px 0;
     background: rgba(0, 0, 0, 0);
-    font-size: calc(3 * var(--design-vh, 4.57px));
+    font-size: 13.7px;
     color: var(--primary-color);
     cursor: pointer;
     transform-origin: left;
 }
 
 #search-sign {
-    width: calc(3 * var(--design-vh, 4.57px));
-    height: calc(3 * var(--design-vh, 4.57px));
+    width: 13.7px;
+    height: 13.7px;
 }
 
 #navbar-fuction-button-box {
     position: fixed;
-    top: calc(1.9 * var(--design-vh, 4.57px));
-    right: 0;
-    height: calc(4.2 * var(--design-vh, 4.57px));
-    width: calc(26 * var(--design-vh, 4.57px));
+    top: 8.7px;
+    right: 10px;
+    height: 19.2px;
+    width: 118.8px;
     display: flex;
-    gap: calc(1 * var(--design-vh, 4.57px));
+    gap: 4.6px;
+    flex-direction: row-reverse;
 }
 
 .navbar-function-button {
     box-sizing: border-box;
-    width: calc(4.2 * var(--design-vh, 4.57px));
-    height: calc(4.2 * var(--design-vh, 4.57px));
-    min-width: calc(4.2 * var(--design-vh, 4.57px));
-    min-height: calc(4.2 * var(--design-vh, 4.57px));
+    width: 19.2px;
+    height: 19.2px;
     border-radius: 3.5px;
     border: none;
     background: var(--primary-color);
@@ -81,58 +79,40 @@
     cursor: pointer;
     display: grid;
     place-items: center;
-    padding: 0;
-    margin: 0;
-    line-height: 0;
     overflow: hidden;
 }
 
 .navbar-function-icon {
     display: block;
-    width: calc(3 * var(--design-vh, 4.57px));
-    height: calc(3 * var(--design-vh, 4.57px));
-    min-width: calc(3 * var(--design-vh, 4.57px));
-    min-height: calc(3 * var(--design-vh, 4.57px));
-    max-width: calc(3 * var(--design-vh, 4.57px));
-    max-height: calc(3 * var(--design-vh, 4.57px));
-    flex: none;
+    width: 13.7px;
+    height: 13.7px;
     pointer-events: none;
 }
 
 /* Navbar function icons: pixel-aligned to the reference artwork. */
 #scrshot-button .navbar-function-icon {
-    transform: translate(
-        calc(-0.12 * var(--design-vh, 4.57px)),
-        calc(0.12 * var(--design-vh, 4.57px))
-    );
+    transform: translate(-0.5px, 0.5px);
 }
 
 #collect-button .navbar-function-icon,
 #command-button .navbar-function-icon {
-    width: calc(3.35 * var(--design-vh, 4.57px));
-    height: calc(3.35 * var(--design-vh, 4.57px));
-    min-width: calc(3.35 * var(--design-vh, 4.57px));
-    min-height: calc(3.35 * var(--design-vh, 4.57px));
-    max-width: calc(3.35 * var(--design-vh, 4.57px));
-    max-height: calc(3.35 * var(--design-vh, 4.57px));
-    transform: translateY(calc(0.12 * var(--design-vh, 4.57px)));
+    width: 15.3px;
+    height: 15.3px;
+    transform: translate(0.5px, 0.5px);
 }
 
-#share-qr-icon {
-    width: calc(2.75 * var(--design-vh, 4.57px));
-    height: calc(2.75 * var(--design-vh, 4.57px));
+#share-qr-icon,
+#share-link-icon {
+    width: 12.6px;
+    height: 12.6px;
 }
-
 #share-link-icon {
     transform: translateY(8%);
-    width: calc(2.75 * var(--design-vh, 4.57px));
-    height: calc(2.75 * var(--design-vh, 4.57px));
 }
 
 #screen-shot-window {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -151,10 +131,9 @@
     position: absolute;
     top: 10vh;
     right: 10%;
-    font-size: calc(8 * var(--design-vh, 4.57px));
+    font-size: 36.6px;
     color: #5A191B;
     background: none;
-    outline: none;
     border: none;
 }
 
@@ -168,11 +147,11 @@
 
 #command-menu {
     position: fixed;
-    top: calc(8 * var(--design-vh, 4.57px));
+    top: 36.6px;
     right: 0;
     z-index: 999;
     width: 70vw;
-    height: calc(60 * var(--design-vh, 4.57px));
+    height: 274.2px;
     background: var(--primary-color);
     border: 5px solid var(--secondary-color);
     transition: transform 0.8s ease;
@@ -180,11 +159,10 @@
 
 #command-title {
     width: 70vw;
-    height: calc(6 * var(--design-vh, 4.57px));
+    height: 27.4px;
     margin-top: 5px;
-    font-size: calc(4 * var(--design-vh, 4.57px));
+    font-size: 18.3px;
     font-weight: 400;
-    
     text-align: center;
     color: var(--primary-color);
 }
@@ -194,68 +172,59 @@
     top: 0;
     right: 0;
     border: none;
-    width: calc(6 * var(--design-vh, 4.57px));
-    height: calc(6 * var(--design-vh, 4.57px));
-    font-size: calc(6 * var(--design-vh, 4.57px));
-    background-color: rgba(255, 255, 255, 0);
+    width: 27.4px;
+    height: 27.4px;
+    font-size: 27.4px;
+    background-color: transparent;
     color: var(--secondary-color);
 }
 
 #cmd-input {
     position: absolute;
-    top: calc(8 * var(--design-vh, 4.57px));
+    top: 36.6px;
     left: 5%;
     width: 80%;
-    height: calc(5 * var(--design-vh, 4.57px));
+    height: 22.8px;
     padding-left: 1%;
     color: var(--secondary-color);
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
     border: 2px solid var(--secondary-color);
     outline: none;
 }
-
 #cmd-input::placeholder {
     color: rgba(0, 36, 55, 0.5);
-    
     font-weight: 400;
 }
 
 #execute-cmd-button {
     position: absolute;
-    top: calc(8 * var(--design-vh, 4.57px));
+    top: 36.6px;
     left: 85%;
     width: 10%;
-    height: calc(5 * var(--design-vh, 4.57px));
+    height: 22.8px;
     cursor: pointer;
-    padding: 0;
-    outline: none;
     border: 2px solid var(--secondary-color);
-    background-color: rgba(0, 0, 0, 0);
+    background-color: transparent;
     color: var(--secondary-color);
     font-weight: 600;
-    
 }
 
 #cmd-output-box {
     position: absolute;
-    top: calc(15 * var(--design-vh, 4.57px));
+    top: 68.6px;
     left: 5%;
     width: 90%;
-    height: calc(42 * var(--design-vh, 4.57px));
+    height: 191.9px;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 0;
-    margin: 0;
 }
 
 #cmd-output {
     position: absolute;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: auto;
-    font-size: calc(3 * var(--design-vh, 4.57px));
-    
+    font-size: 13.7px;
     font-weight: 400;
     word-break: break-all;
     word-wrap: break-word;
@@ -279,23 +248,11 @@
     top: 0;
     display: block;
     height: 100%;
-    overflow: visible;
 }
 
-.navbar-ornament-1 {
-    width: 100%;
-}
-
-.navbar-ornament-2 {
-    left: 0;
-    width: 1600px;
-}
-
-.navbar-ornament-3 {
-    right: 0;
-    width: 1600px;
-}
-
+.navbar-ornament-1 { width: 100%; }
+.navbar-ornament-2 { left: 0; width: 1600px; }
+.navbar-ornament-3 { right: 0; width: 1600px; }
 
 .navbar-ornament path {
     vector-effect: non-scaling-stroke;
@@ -312,7 +269,6 @@
     stroke-linecap: square;
     stroke-linejoin: miter;
 }
-
 .ornament-line--soft { opacity: .48; }
 .ornament-corner { opacity: .78; }
 .ornament-mid { opacity: .82; }
@@ -322,10 +278,8 @@
     stroke: currentColor;
     stroke-width: 1;
 }
-
 .ornament-node--small { opacity: .8; }
 .ornament-center-flourish { opacity: .88; }
-
 .ornament-diamond {
     fill: none;
     stroke-width: 1.25;
@@ -337,7 +291,6 @@
 #navbar-fuction-button-box {
     z-index: 2;
 }
-
 #search-input,
 #search-button {
     background-color: #3b1f09;
@@ -345,64 +298,51 @@
 
 @media (min-width: 1px) and (orientation: portrait) {
     :root {
-        --navbar-height: calc(10 * var(--design-vh, 4.57px))
+        --navbar-height: 45.7px;
     }
     .navbar-function-button {
-        transform: scale(1.5) translateY(calc(0.7 * var(--design-vh, 4.57px)));
-
+        transform: scale(1.2);
     }
     #navbar-fuction-button-box {
-        transform: translateX(calc(-8.5 * var(--design-vh, 4.57px)));
-        gap: calc(3 * var(--design-vh, 4.57px));
+        transform: translate(-1.5px, 3.2px);
+        width: 180px;
+        gap: 8px;
+    }
+    #scrshot-button .navbar-function-icon {
+        transform: translate(0.5px, 0.5px);
     }
 	#search-input {
-        position: fixed;
-        top: calc(2 * var(--design-vh, 4.57px));
-        left: 28vw;
-        width: 26vw;
-        transform: scale(1.2);
+        display: none;
     }
-
     #search-button {
-        position: fixed;
-        top: calc(2 * var(--design-vh, 4.57px));
-        left: calc(54vw - calc(0.5 * var(--design-vh, 4.57px)));
-        transform: scale(1.2);
+        display: none;
     }
 }
 
 @media (prefers-color-scheme: dark) {
-    
     #navbar {
         background: #f8e6b4;
         box-shadow: 0 0 25px #f8e6b4;
     }
-
     .navbar-function-button {
         color: #fff3d0;
     }
-
     #search-input::placeholder {
         color: rgba(58,37,26, 0.5);
     }
-
     #close-screen-shot-window-button {
         color: #c0ae93;
     }
-
     #cmd-input::placeholder {
         color: rgba(255, 243, 208, 0.5);
     }
-
     .navbar-decoration {
         color: #9a6b2e;
     }
-
     #search-input,
     #search-button {
         background-color: #f8e6b4;
     }
-
     .ornament-node {
         fill: #f8e6b4;
     }

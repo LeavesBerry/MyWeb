@@ -1,4 +1,7 @@
 import { reactive } from "vue";
+import { startTimer, routeListener } from "./route";
+import { updateAspectRatio } from "./base";
+import { navbarModule } from "./navbar";
 
 // 页面状态
 export const pageState = reactive({
@@ -7,6 +10,7 @@ export const pageState = reactive({
     isShareClosed: true,
     isCmdClosed: true,
     isTransitioning: false,
+    isScrShot: false,
     currentUrl: '',
     currentTitle: '',
     currentType: '',
@@ -20,10 +24,10 @@ export const pageState = reactive({
     navbar: {},
     searchKey: '',
     srcShot: '',
-    isScrShot: false,
     shareStyle: {},
     cmdInputValue: "",
     cmdOutputText: "",
+    themeMode: '',
 })
 
 export const pageMetaConfig = {
@@ -77,6 +81,13 @@ export const pageMetaConfig = {
         type: "other",
         description: "查看为本站提供支持者的名单"
     }
+}
+
+export function initPage() {
+    routeListener()
+    startTimer()
+    updateAspectRatio()
+    navbarModule.initTheme()
 }
 
 export function updatePageInfo(pageName, fullPath) {

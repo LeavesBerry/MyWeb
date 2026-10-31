@@ -95,6 +95,11 @@ export const userModule = reactive({
                 return
             }
             this.updateUserInfo(res)
+            if (userState.isLogined) {
+                await navbarModule.getAllColl()
+                // 开始跨端监听
+                navbarModule.connectCollSSE()
+            }
             await navbarModule.initColl()
         } catch (error) {
             showTips(error)

@@ -10,7 +10,7 @@
 
 .no-item-tip {
     position: relative;
-    top: calc(38 * var(--design-vh));
+    top: 173.6px;
     font-size: 20px;
     color: var(--secondary-color);
     
@@ -24,9 +24,9 @@
     background-color: var(--primary-color);
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
     position: relative;
-    margin-top: calc(6 * var(--design-vh));
+    margin-top: 27.4px;
     display: flex;
-    border-radius: calc(2 * var(--design-vh));
+    border-radius: 9.1px;
     text-decoration: none;
     z-index: 2;
     -webkit-user-select: none;
@@ -42,7 +42,7 @@
 .item-title {
     width: fit-content;
     height: auto;
-    font-size: calc(6 * var(--design-vh));
+    font-size: 27.4px;
     color: var(--secondary-color);
     font-weight: 800;
     
@@ -54,7 +54,7 @@
 .item-desc {
     width: fit-content;
     height: auto;
-    font-size: calc(4 * var(--design-vh));
+    font-size: 18.3px;
     color: var(--secondary-color);
     font-weight: 400;
     
@@ -71,8 +71,8 @@
     
     justify-content: center;
     align-items: center;
-    padding-top: calc(6 * var(--design-vh));
-    padding-bottom: calc(6 * var(--design-vh));
+    padding-top: 27.2px;
+    padding-bottom: 27.2px;
 }
 
 .content-container {
@@ -82,7 +82,7 @@
     width: 95vw;
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
     background-color: var(--primary-color);
-    border-radius: calc(6 * var(--design-vh));
+    border-radius: 27.2px;
     transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
     justify-content: center;
     align-items: center;

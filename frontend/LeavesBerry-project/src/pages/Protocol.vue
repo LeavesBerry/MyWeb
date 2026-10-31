@@ -83,12 +83,16 @@ onUnmounted(() => {
     color: var(--secondary-color);
     font-size: 25px;
     font-weight: 800;
-    
-    padding-top: calc(4 * var(--design-vh, 4.57px));
+    padding-top: 18.3px;
+}
+
+.content-container {
+    border-radius: 0;
+    border: 6px double #3a251a;
 }
 
 #proto-text-box {
-    margin-top: calc(4 * var(--design-vh, 4.57px));
+    margin-top: 18.3px;
     width: 90vw;
     height: fit-content;
     padding: 20px 0;

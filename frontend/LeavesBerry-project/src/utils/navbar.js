@@ -1,4 +1,4 @@
-import { nextTick} from "vue"
+import { computed, nextTick} from "vue"
 import { apiRequest, disposeReturn, getCollClientId } from "./request"
 import { showTips, copyText, createQRCode, du, readLocalArray, sleep, isPortrait } from "./base"
 import { pageState, updatePageInfo } from "./page"
@@ -391,18 +391,23 @@ export const navbarModule = {
         }
 
         pageState.isShareClosed = !pageState.isShareClosed
-        if (!pageState.isShareClosed) {
-            pageState.shareStyle = {
-                width: isPortrait ? du(9) : du(13.5),
-                paddingLeft: du(1.1),
-                paddingRight: du(1.1),
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
+        const shareStyle = computed (() => {
+            if (!pageState.isShareClosed) {
+                return {
+                    width: isPortrait ? '41.1px' : '61.7px',
+                    paddingLeft: '5px',
+                    paddingRight: '5px',
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                }
+                
+            } else {
+                return {};
             }
-        } else {
-            pageState.shareStyle = {};
-        }
+        })
+        pageState.shareStyle = shareStyle
+        
     },
 
     // ------------------------------
@@ -440,7 +445,44 @@ export const navbarModule = {
         const output = handler(...args)
         pageState.cmdInputValue = ""
         this.showOutput(`运行${cmdName}成功,输出 | ${output}`, cmdOutputBox)
-    }
+    },
 
+    // ------------------------------
+    // 主题切换
+    // ------------------------------
+    initTheme () {
+        const saveTheme = localStorage.getItem('theme')
+        switch (saveTheme) {
+            case 'light':
+                pageState.themeMode = 'light';
+                document.documentElement.classList.add('light');
+                return;
+            case 'dark':
+                pageState.themeMode = 'dark';
+                document.documentElement.classList.add('dark');
+                return;
+            default:
+                pageState.themeMode = 
+                window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                return;
+        }
+    },
+
+    toggleTheme () {
+        pageState.themeMode = pageState.themeMode == 'light' ? 'dark' : 'light';
+        const html = document.documentElement
+        switch (pageState.themeMode) {
+            case 'light':
+                html.classList.remove('dark')
+                html.classList.add('light')
+                localStorage.setItem('theme', 'light')
+                return;
+            case 'dark':
+                html.classList.remove('light')
+                html.classList.add('dark')
+                localStorage.setItem('theme', 'dark')
+                return;
+        }
+    }
 
 };

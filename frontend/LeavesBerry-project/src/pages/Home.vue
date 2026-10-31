@@ -21,10 +21,8 @@
 
 <script setup>
 import Logo from '../components/Logo.vue';
-import { ref } from 'vue';
-import { isPortrait } from '../utils/index.js';
 
-const logoSize = ref(isPortrait.value ? '10vh' : '20vh')
+const logoSize = '20vh'
 
 const linkList = [
 	{ index: 0, typeKey: "mcMod", label: "模 组" },
@@ -110,6 +108,18 @@ const linkList = [
 
 @media (min-width: 1px) and (orientation: portrait) {
 	#home-s2,#home-s6{
+		opacity: 0;
+	}
+}
+
+@media screen and (max-aspect-ratio: 0.47/1) {
+	#home-s3,#home-s5{
+		opacity: 0;
+	}
+}
+
+@media screen and (max-aspect-ratio: 0.361/1) {
+	#home-s1,#home-s4{
 		opacity: 0;
 	}
 }

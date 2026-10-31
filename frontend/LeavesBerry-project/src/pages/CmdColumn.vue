@@ -118,14 +118,14 @@ onUnmounted(() => {
 #cmd-column-page .item {
 	height: auto;
 	flex-direction: column;
-	padding-top: calc(1 * var(--design-vh));
-	padding-bottom: calc(2 * var(--design-vh));
+	padding-top: 4.6px;
+	padding-bottom: 9.1px;
 }
 
 #cmd-column-page .textarea-title {
 	width: fit-content;
 	height: auto;
-	font-size: calc(6 * var(--design-vh));
+	font-size: 27.2px;
 	color: var(--secondary-color);
 	font-weight: 800;
 	
@@ -137,12 +137,12 @@ onUnmounted(() => {
 #cmd-column-page .textarea-button {
 	position: absolute;
 	right: 5%;
-	top: calc(-2 * var(--design-vh));
-	height: calc(10 * var(--design-vh));
+	top: -9.1px;
+	height: 45.7px;
 	width: auto;
 	background: none;
 	border: none;
-	font-size: calc(10 * var(--design-vh));
+	font-size: 45.7px;
 	font-weight: 500;
 	
 	color: var(--secondary-color);

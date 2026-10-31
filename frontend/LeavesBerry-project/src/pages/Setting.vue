@@ -463,7 +463,7 @@ onUnmounted(() => {
 
 #crop-area {
     position: relative;
-    margin-top: calc(8 * var(--design-vh));
+    margin-top: 36.56px;
     width: 70vw;
     display: flex;
     align-items: center;
@@ -481,7 +481,7 @@ onUnmounted(() => {
 }
 
 #crop-tip-box {
-    margin-top: calc(-1 * var(--design-vh));
+    margin-top: -4.6px;
     width: 70vw;
     height: 40px;
     text-align: center;
@@ -593,36 +593,36 @@ onUnmounted(() => {
 }
 
 .change-box {
-    min-height: calc(20 * var(--design-vh));
+    min-height: 91.4px;
 	flex-direction: column;
 	height: max-content;
 	display: flex;
 	align-items: center;
-	padding-bottom: calc(5 * var(--design-vh));
+	padding-bottom: 22.85px;
 }
 
 .border-up,.border-down {
     width: 65vw;
-	min-height: calc(8 * var(--design-vh));
+	min-height: 36.56px;
     height: auto;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
-	line-height: calc(8 * var(--design-vh));
+	line-height: 36.56px;
 	position: relative;
 	background: none;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	font-weight: 600;
 	
 }
 
 .border-up {
-    border-radius: calc(5 * var(--design-vh)) calc(5 * var(--design-vh)) 0 0;
-    margin-top: calc(6 * var(--design-vh));
+    border-radius: 22.85px 22.85px 0 0;
+    margin-top: 27.2px;
 }
 
 .border-down {
-	border-radius: 0 0 calc(5 * var(--design-vh)) calc(5 * var(--design-vh));
+	border-radius: 0 0 22.85px 22.85px;
 	margin-top: -3px;
 }
 

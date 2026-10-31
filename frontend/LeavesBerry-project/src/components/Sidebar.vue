@@ -4,14 +4,14 @@
             :id="'sidebar-' + item.id" :class="{ activediv: currentSidebarConfig === item.index }"
             @click="handleItemClick(item.index, item.typeKey)">
             <span class="sidebar-config-text"
-            :class="{ activespan: currentSidebarConfig === item.index }">❖{{ item.label }}❖</span>
+            :class="{ activespan: currentSidebarConfig === item.index }"
+            :data-text="`❖${item.label}❖`">❖{{ item.label }}❖</span>
         </button>
     </div>
 
 </template>
 <script setup>
 import { currentSidebarConfig, configModule } from '../utils/index';
-const arrow = "<<<"
 const props = defineProps({
     typeList: {
         type: Array,
@@ -51,34 +51,58 @@ function handleItemClick(sn, type) {
     height: var(--navbar-height);
     background-color: var(--primary-color);
     border: 1px solid var(--secondary-color);
-    border-radius: calc(3 * var(--design-vh, 4.57px));
+    border-radius: 13.7px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: calc(2 * var(--design-vh, 4.57px));
+    margin-top: 9.14px;
     margin-left: 1vw;
+    position: relative;
+    overflow: hidden;
 }
 
 .sidebar-config-text {
+    position: relative;
+    display: inline-block;
+    z-index: 2;
     color: var(--secondary-color);
-    font-size: calc(3.5 * var(--design-vh, 4.57px));
+    font-size: 16px;
     font-weight: 600;
-    
+    position: relative;
+    overflow: hidden;
     letter-spacing: 10px;
     transition: color 0.3s ease;
 }
 
-.activespan{
-    color: var(--primary-color);
+.sidebar-config::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--secondary-color);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.4s ease-out;
+    z-index: 1;
 }
 
-.activediv {
-    background-color: var(--secondary-color);
+.sidebar-config-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--primary-color);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.4s ease-out;
+    z-index: 10;
 }
+
+.sidebar-config.activediv::before, .sidebar-config-text.activespan::after {
+    clip-path: inset(0 0 0 0);
+}
+
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.sidebar-config-text {
-        font-size: calc(3 * var(--design-vh, 4.57px));
+        font-size: 13.7px;
         letter-spacing: 2.5px;
     }
 }

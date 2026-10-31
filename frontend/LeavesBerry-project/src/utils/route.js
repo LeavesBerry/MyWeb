@@ -6,6 +6,7 @@ import { pageState, updatePageInfo } from "./page";
 import { userState } from "./user";
 import { apiRequest } from "./request";
 import { navbarModule } from "./navbar";
+import { showTips, tip } from "./base";
 
 export let visitList = [];
 let timer = null;
@@ -50,7 +51,16 @@ async function prepareTargetPage(target) {
     const resolved = router.resolve(target);
 
     if (resolved.name === "AutoPage") {
+        tip.tipText = 'Loading...'
+        tip.tipStyle = {
+            visibility: 'visible',
+            transform: `translateY(32px)`
+        }
         await preloadPageComponent(resolved.params.page);
+        tip.tipStyle = {
+            visibility: 'hidden',
+            transform: 'none'
+        }
     }
 }
 

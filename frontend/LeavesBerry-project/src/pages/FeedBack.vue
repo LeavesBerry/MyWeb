@@ -106,10 +106,10 @@ onUnmounted(() => {
     padding: 20px 5px;
     border: 3px solid var(--secondary-color);
     border-bottom: none;
-    border-radius: calc(6 * var(--design-vh, 4.57px)) calc(6 * var(--design-vh, 4.57px)) 0 0;
+    border-radius: 27.4px 27.4px 0 0;
     field-sizing: content;
-    min-height: calc(10 * var(--design-vh, 4.57px));
-    max-height: calc(300 * var(--design-vh, 4.57px));
+    min-height: 45.7px;
+    max-height: 1371px;
     resize: none;
     overflow-y: hidden;
     background-color: rgba(0, 0, 0, 0);
@@ -133,10 +133,10 @@ onUnmounted(() => {
     margin-top: -1px;
     padding: 0, 5px;
     width: 90vw;
-    height: calc(8 * var(--design-vh, 4.57px));
+    height: 36.6px;
     background-color: rgba(0, 0, 0, 0);
     border: 3px solid var(--secondary-color);
-    border-radius: 0 0 calc(6 * var(--design-vh, 4.57px)) calc(6 * var(--design-vh, 4.57px));
+    border-radius: 0 0 27.4px 27.4px;
     font-size: 20px;
     font-weight: 600;
     
@@ -148,7 +148,7 @@ onUnmounted(() => {
     padding-bottom: 20px;
     left: 5vw;
     width: 90vw;
-    margin-top: calc(2 * var(--design-vh, 4.57px));
+    margin-top: 9.14px;
     justify-items: left;
 }
 

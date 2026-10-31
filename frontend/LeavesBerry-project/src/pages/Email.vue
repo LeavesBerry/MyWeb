@@ -159,13 +159,13 @@ async function sendEmail() {
 
 async function verifyEmail() {
 
-	if (configModule.contentText.length == 0) return
+	if (configModule.contentHtml.length == 0) return
 
 	isEmailVerifing = true
 
 	const reg = /((https?|ftp|file):\/\/)?(?:[a-zA-Z0-9\-]+\.)+[a-zA-Z0-9\-]+|(?:\d{1,3}\.){3}\d{1,3}(?:\/[\w.,@?^=%&:/~+#\-]*)*/
 	
-	if (reg.test(configModule.contentText)) {
+	if (reg.test(configModule.contentHtml)) {
 		let linkTypeList = ''
 		if ([".com", ".cn", ".org"].some(char => configModule.contentText.includes(char))){
 			linkTypeList += " <第三方官方网站> "
@@ -220,45 +220,38 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-:root {
-	/* 设计参考视高：457px；原 1vh = 4.57px */
-	--design-vh: 4.57px;
-	--design-width: 1096.8px;
-	/* 457px * 2.4 */
-}
-
 #email-date {
 	width: 250px;
 	text-align: left;
 	position: absolute;
 	right: 0;
 	top: 50%;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: #706048;
 }
 
 .item {
-	height: calc(20 * var(--design-vh));
+	height: 91.4px;
 }
 
 #email-title-input {
 	width: 65vw;
-	height: calc(8 * var(--design-vh));
-	border-radius: calc(5 * var(--design-vh)) calc(5 * var(--design-vh)) 0 0;
+	height: 36.56px;
+	border-radius: 22.85px 22.85px 0 0;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
-	line-height: calc(8 * var(--design-vh));
+	line-height: 36.56px;
 	position: relative;
-	margin-top: calc(6 * var(--design-vh));
+	margin-top: 27.2px;
 	background: none;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	font-weight: 600;
 	
 }
 
 #email-title-input::placeholder {
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	font-weight: 600;
 	
@@ -266,22 +259,22 @@ onUnmounted(() => {
 
 #recipient-input {
 	width: 65vw;
-	height: calc(8 * var(--design-vh));
-	border-radius: 0 0 calc(5 * var(--design-vh)) calc(5 * var(--design-vh));
+	height: 36.56px;
+	border-radius: 0 0 22.85px 22.85px;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
-	line-height: calc(8 * var(--design-vh));
+	line-height: 36.56px;
 	position: relative;
 	margin-top: -3px;
 	background: none;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	font-weight: 600;
 	
 }
 
 #recipient-input::placeholder {
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	font-weight: 600;
 	
@@ -290,24 +283,23 @@ onUnmounted(() => {
 #main-text-input {
 	width: 65vw;
 	height: fit-content;
-	border-radius: calc(5 * var(--design-vh));
+	border-radius: 22.85px;
 	border: 3px solid var(--secondary-color);
 	text-align: left;
-	padding: calc(1 * var(--design-vh)) 1% calc(1 * var(--design-vh)) 1%;
+	padding: 4.6px 1% 4.6px 1%;
 	position: relative;
 	margin-top: calc(4 * var(--design-vh) - 3px);
 	line-height: 1;
 	background: none;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	field-sizing: content;
-    min-height: calc(10 * var(--design-vh, 4.57px));
-    max-height: calc(300 * var(--design-vh, 4.57px));
+    min-height: 45.7px;
+    max-height: 1371px;
     resize: none;
     overflow-y: hidden;
     background-color: rgba(0, 0, 0, 0);
     font-weight: 400;
-	
     text-align: top;
     word-break: break-all;
     word-wrap: break-word;
@@ -315,7 +307,7 @@ onUnmounted(() => {
 }
 
 #main-text-input::placeholder {
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: var(--secondary-color);
 	font-weight: 600;
 	
@@ -323,14 +315,14 @@ onUnmounted(() => {
 
 #send-email-button {
 	width: 65vw;
-	height: calc(8 * var(--design-vh));
-	border-radius: calc(5 * var(--design-vh));
+	height: 36.56px;
+	border-radius: 22.85px;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
 	position: relative;
 	top: calc(2 * var(--design-vh) - 3px);
 	background: none;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	font-weight: 600;
 	
 	color: var(--secondary-color);
@@ -339,7 +331,7 @@ onUnmounted(() => {
 
 #tip-box {
 	position: relative;
-	margin-top: calc(4 * var(--design-vh));
+	margin-top: 18.3px;
 	width: 65vw;
 	height: auto;
 	justify-items: left;
@@ -353,12 +345,12 @@ onUnmounted(() => {
 }
 
 #write-email-box {
-	min-height: calc(70 * var(--design-vh));
+	min-height: 320px;
 	flex-direction: column;
 	height: max-content;
 	display: flex;
 	align-items: center;
-	padding-bottom: calc(5 * var(--design-vh));
+	padding-bottom: 22.85px;
 }
 
 #write-email-box:active {
@@ -367,7 +359,7 @@ onUnmounted(() => {
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.item {
-		height: calc(30 * var(--design-vh));
+		height: 320px;
 	}
 	#email-date {
 		position: absolute;

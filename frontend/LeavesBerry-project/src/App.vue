@@ -219,22 +219,13 @@
       <button id="search-button" @click="navbarModule.DoSearch">GO</button>
 
       <div id="navbar-fuction-button-box">
-        <!-------------截图-------------->
-        <button class="navbar-function-button" id="scrshot-button"
-          @click="navbarModule.createScreenshot" aria-label="截图">
+        <!-------------指令-------------->
+        <button class="navbar-function-button" id="command-button"
+          :style="{ color: !pageState.isCmdClosed ? 'red' : 'var(--secondary-color)' }"
+          @click="navbarModule.toggleCmdUI" aria-label="指令">
           <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="4.5" y="4.5" width="15" height="15" rx="0.8"
-              fill="none" stroke="currentColor" stroke-width="2"></rect>
-            <path d="M19.5 4.5V19.5H4.5Z" fill="currentColor"></path>
-          </svg>
-        </button>
-        <!-------------收藏-------------->
-        <button class="navbar-function-button" id="collect-button"
-          :style="{ color: pageState.isCollected ? 'var(--thirdary-color)' : '' }"
-          @click="navbarModule.toggleColl" aria-label="收藏">
-          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2.8C12.8 7.8 16.2 11.2 21.2 12C16.2 12.8 12.8 16.2 12 21.2C11.2 16.2 7.8 12.8 2.8 12C7.8 11.2 11.2 7.8 12 2.8Z"
-              fill="currentColor"></path>
+            <path d="M8.5 21L15.5 3"
+              fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
           </svg>
         </button>
         <!-------------分享-------------->
@@ -269,13 +260,29 @@
             <path d="M18.1 24.7H29" stroke="currentColor" stroke-width="3.4" stroke-linecap="square"/>
           </svg>   
         </button>
-        <!-------------指令-------------->
-        <button class="navbar-function-button" id="command-button"
-          :style="{ color: !pageState.isCmdClosed ? 'red' : 'var(--secondary-color)' }"
-          @click="navbarModule.toggleCmdUI" aria-label="指令">
+        <!-------------收藏-------------->
+        <button class="navbar-function-button" id="collect-button"
+          :style="{ color: pageState.isCollected ? 'var(--thirdary-color)' : '' }"
+          @click="navbarModule.toggleColl" aria-label="收藏">
           <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M8.5 21L15.5 3"
-              fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+            <path d="M12 2.8C12.8 7.8 16.2 11.2 21.2 12C16.2 12.8 12.8 16.2 12 21.2C11.2 16.2 7.8 12.8 2.8 12C7.8 11.2 11.2 7.8 12 2.8Z"
+              fill="currentColor"></path>
+          </svg>
+        </button>
+        <!-------------截图-------------->
+        <button class="navbar-function-button" id="scrshot-button"
+          @click="navbarModule.createScreenshot" aria-label="截图">
+          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="4.5" y="4.5" width="15" height="15" rx="0.8"
+              fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M19.5 4.5V19.5H4.5Z" fill="currentColor"></path>
+          </svg>
+        </button>   
+        <!-------------主题-------------->
+        <button class="navbar-function-button" id="theme-button"
+          @click="navbarModule.toggleTheme" aria-label="切换颜色主题">
+          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
+            
           </svg>
         </button>
       </div>
@@ -351,8 +358,8 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import {
   tip, onGlobalClick, useGoPage,
-  navbarModule, menuModule, pageState, routeListener,
-  userState, userModule, loginModule, startTimer
+  navbarModule, menuModule, pageState, initPage,
+  userState, userModule, loginModule, debounce, updateAspectRatio
 } from './utils/index';
 import { useHead } from "@vueuse/head"
 import CopyRight from './components/CopyRight.vue';
@@ -370,26 +377,28 @@ useHead({
 // 生命周期
 // ------------------------------
 onMounted(async () => {
-  routeListener()
-  startTimer()
+  initPage()
   await userModule.initUser()
-  if (userState.isLogined) {
-    await navbarModule.getAllColl()
-    // 开始跨端监听
-    navbarModule.connectCollSSE()
-  }
-  document.addEventListener(
+  window.addEventListener(
     'click',
     onGlobalClick
+  )
+  window.addEventListener(
+    'resize',
+    debounce(updateAspectRatio, 150)
   )
 })
 
 
 onUnmounted(() => {
   navbarModule.disconnectCollSSE()
-  document.removeEventListener(
+  window.removeEventListener(
     'click',
     onGlobalClick
+  )
+  window.removeEventListener(
+    'resize',
+    debounce(updateAspectRatio, 150)
   )
 })
 </script>

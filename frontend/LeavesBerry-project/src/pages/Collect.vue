@@ -237,15 +237,8 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-:root {
-	/* 设计参考视高：457px；原 1vh = 4.57px */
-	--design-vh: 4.57px;
-	--design-width: 1096.8px;
-	/* 457px * 2.4 */
-}
-
 .item {
-	height: calc(20 * var(--design-vh));
+	height: 91.4px;
 }
 
 #colls-function-box {
@@ -259,12 +252,12 @@ onUnmounted(() => {
 }
 
 .item button {
-	width: calc(8 * var(--design-vh));
-	height: calc(6 * var(--design-vh));
+	width: 36.56px;
+	height: 27.2px;
 	background-color: rgba(0, 0, 0, 0);
 	background-repeat: no-repeat;
 	color: var(--secondary-color);
-	margin-left: calc(1 * var(--design-vh));
+	margin-left: 4.6px;
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -284,15 +277,15 @@ onUnmounted(() => {
 .coll-function-icon {
 	transform: scale(1.3);
 	display: block;
-	width: calc(4 * var(--design-vh));
-	height: calc(4 * var(--design-vh));
-	flex: 0 0 calc(4 * var(--design-vh));
+	width: 18.3px;
+	height: 18.3px;
+	flex: 0 0 18.3px;
 	pointer-events: none;
 }
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.item {
-		height: calc(30 * var(--design-vh));
+		height: 137px;
 	}
 	#colls-function-box {
 		position: absolute;

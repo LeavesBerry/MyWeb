@@ -91,8 +91,8 @@ onUnmounted(() => {
 }
 
 .sponsor-card {
-    height: calc(25 * var(--design-vh, 4.57px));
-    border-radius: calc(8 * var(--design-vh));
+    height: 114.3px;
+    border-radius: 36.56px;
     background-color: var(--primary-color);
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
     border: none;
@@ -103,7 +103,7 @@ onUnmounted(() => {
 }
 
 .sponsor-card p {
-    font-size: calc(8 * var(--design-vh, 4.57px));
+    font-size: 36.6px;
     color: var(--secondary-color);
     font-weight: 800;
     
@@ -124,7 +124,7 @@ onUnmounted(() => {
 .content-container {
     height: 11vh;
     padding-bottom: 20px;
-    margin-top: calc(2 * var(--design-vh, 4.57px));
+    margin-top: 9.14px;
     justify-items: center;
 }
 
@@ -139,7 +139,7 @@ onUnmounted(() => {
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.sponsor-card p {
-        font-size: calc(4 * var(--design-vh, 4.57px));;
+        font-size: 18.3px;
     }
 }
 </style>

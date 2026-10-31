@@ -105,30 +105,23 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-:root {
-	/* 设计参考视高：457px；原 1vh = 4.57px */
-	--design-vh: 4.57px;
-	--design-width: 1096.8px;
-	/* 457px * 2.4 */
-}
-
 #anno-date {
 	width: 250px;
 	text-align: left;
 	position: absolute;
 	right: 0;
 	top: 50%;
-	font-size: calc(4 * var(--design-vh));
+	font-size: 18.3px;
 	color: #706048;
 }
 
 .item {
-	height: calc(20 * var(--design-vh));
+	height: 91.4px;
 }
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.item {
-		height: calc(30 * var(--design-vh));
+		height: 137.1px;
 	}
 	#anno-date {
 		position: absolute;

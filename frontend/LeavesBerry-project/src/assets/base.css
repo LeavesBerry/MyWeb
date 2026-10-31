@@ -8,7 +8,7 @@
 	--secondary-color: #3a251a;
 	--thirdary-color: #a7ba58;
 
-	--navbar-height: calc(8 * var(--design-vh, 4.57px));
+	--navbar-height: 36.56px;
 }
 
 * {
@@ -16,8 +16,14 @@
 	touch-action: manipulation;
 }
 
+html.dark {
+	--primary-color: #22130c;
+	--secondary-color: #f8e6b4;
+	--thirdary-color: rgb(172, 221, 126);
+}
+
 @media (prefers-color-scheme: dark){
-	:root {
+	:root:not(.dark):not(.light) {
 		--primary-color: #22130c;
 		--secondary-color: #f8e6b4;
 		--thirdary-color: rgb(172, 221, 126);
@@ -92,7 +98,7 @@ label,
 div,
 p,
 h1,h2,h3 {
-	
+	font-family: 'Harmony';
 }
 
 button {
@@ -151,7 +157,6 @@ button:active {
 	overflow-x: hidden;
 }
 
-/* 新页面入场：只动画 transform，避免触发布局重排，性能更好 */
 .page-cover-slide-enter-active {
 	z-index: 20;
 	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
@@ -166,7 +171,6 @@ button:active {
 	transform: translate3d(0, 0, 0);
 }
 
-/* 旧页面不移动，留在下层，让新页面覆盖它 */
 .page-cover-slide-leave-active {
 	z-index: 10;
 	transition: none;
@@ -180,7 +184,7 @@ button:active {
 .tip {
 	position: relative;
 	z-index: 999;
-	margin-top: calc(var(--navbar-height) - 6 * var(--design-vh, 4.57px));
+	margin-top: calc(var(--navbar-height) - 27.4px);
 	height: calc(6 * var(--design-vh, 4.57px) - 2px);
 	text-align: center;
 	color: var(--secondary-color);

@@ -5,7 +5,7 @@
     }">
         <div class="content-container" :style="{
             transform: configModule.isContentExpanded ?
-                'translateY(calc(-120vh + var(--navbar-height) + 4 * var(--design-vh))' : 'none'
+                'translateY(calc(-120vh + var(--navbar-height) + 18.3px' : 'none'
         }">
             <button class="hide-content-button none-select" @click="configModule.hideContent()">×</button>
             <p class="content-title">{{ configModule.contentTitle }}</p>
@@ -20,7 +20,7 @@
 import { configModule, du } from '../utils';
 </script>
 
-<style>
+<style scoped>
 .hidden-container {
     position: fixed;
     top: 120vh;
@@ -37,7 +37,9 @@ import { configModule, du } from '../utils';
     width: 95vw;
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
     background-color: var(--primary-color);
-    border-radius: calc(6 * var(--design-vh));
+    border-radius: 8px;
+    border: 6px double #3a251a;
+    box-sizing: border-box;
     transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
     justify-content: center;
     align-items: center;
@@ -47,18 +49,18 @@ import { configModule, du } from '../utils';
 
 .content-title {
     width: auto;
-    font-size: calc(8 * var(--design-vh));
+    font-size: 36.56px;
     color: var(--secondary-color);
     font-weight: 800;
     
-    padding-top: calc(6 * var(--design-vh));
-    padding-bottom: calc(6 * var(--design-vh));
+    padding-top: 27.2px;
+    padding-bottom: 27.2px;
 }
 
 .content-html {
     width: 68vw;
     height: fit-content;
-    padding-top: calc(6 * var(--design-vh));
+    padding-top: 27.2px;
     word-break: break-all;
     word-wrap: break-word;
     white-space: pre-line;
@@ -68,9 +70,9 @@ import { configModule, du } from '../utils';
 
 .hide-content-button {
     position: absolute;
-    top: calc(4.5 * var(--design-vh));
+    top: 20.6px;
     right: 5%;
-    font-size: calc(8 * var(--design-vh));
+    font-size: 36.56px;
     background-color: rgba(0, 0, 0, 0);
     border: none;
     color: var(--secondary-color);

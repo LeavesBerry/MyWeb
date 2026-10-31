@@ -10,7 +10,10 @@ import * as QRCode from "qrcode"
 // 常量
 // ------------------------------
 export const du = (value) => `calc(${value} * var(--design-vh, 4.57px))`
-export const isPortrait = ref(window.innerHeight > window.innerWidth)
+export const isPortrait = ref(false)
+export function updateAspectRatio() {
+    isPortrait.value = window.innerHeight > window.innerWidth;
+}
 // ------------------------------
 // 工具函数
 // ------------------------------
@@ -40,7 +43,7 @@ function processTipQueue() {
     tip.tipText = currentText
     tip.tipStyle = {
         visibility: 'visible',
-        transform: `translateY(${du(7)})`
+        transform: `translateY(32px)`
     }
 
     setTimeout(() => {
