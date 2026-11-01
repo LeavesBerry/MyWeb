@@ -32,7 +32,7 @@ html.dark {
 
 html {
 	-ms-overflow-style: none;
-	scrollbar-color: var(--primary-color) var(--secondary-color);
+	scrollbar-width: thin;
 }
 
 ::selection {
@@ -41,15 +41,17 @@ html {
 }
 
 ::-webkit-scrollbar {
-	margin-top: var(--navbar-height);
+	width: 2px;
 }
 
 ::-webkit-scrollbar-track {
 	background-color: var(--secondary-color);
+	width: 2px;
 }
 
 ::-webkit-scrollbar-thumb {
 	background-color: var(--primary-color);
+	width: 2px;
 }
 
 @font-face {
@@ -185,12 +187,12 @@ button:active {
 	position: relative;
 	z-index: 999;
 	margin-top: calc(var(--navbar-height) - 27.4px);
-	height: calc(6 * var(--design-vh, 4.57px) - 2px);
+	height: auto;
 	text-align: center;
 	color: var(--secondary-color);
 	display: inline-block;
 	line-height: 1;
-	padding: 5px 10px 0 10px;
+	padding: 5px 10px 5px 10px;
 	background-color: var(--primary-color);
 	border-radius: 4px;
 	border: 2px solid var(--secondary-color);

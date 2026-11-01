@@ -383,10 +383,11 @@ export const navbarModule = {
             const rect = btn.getBoundingClientRect();
             if (e.clientX - rect.left >= rect.width / 2) {
                 copyText(ROOTPATH + pageState.currentUrl);
+                showTips('已复制本界面链接至剪贴板')
             }
             else {
                 createQRCode(ROOTPATH + pageState.currentUrl);
-
+                showTips('已开始下载本界面二维码至本地')
             }
         }
 
@@ -394,7 +395,7 @@ export const navbarModule = {
         const shareStyle = computed (() => {
             if (!pageState.isShareClosed) {
                 return {
-                    width: isPortrait ? '41.1px' : '61.7px',
+                    width: isPortrait ? '41.1px' : '31.7px',
                     paddingLeft: '5px',
                     paddingRight: '5px',
                     display: "flex",

@@ -37,7 +37,7 @@ import { configModule, du } from '../utils';
     width: 95vw;
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
     background-color: var(--primary-color);
-    border-radius: 8px;
+    border-radius: 0;
     border: 6px double #3a251a;
     box-sizing: border-box;
     transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);

@@ -1,9 +1,11 @@
 <template>
     <div class="expandable-textarea" :class="customClass">
-        <p class="title" :class="titleClass">{{ title }}</p>
+        <p class="expandable-textarea-title" :class="titleClass">{{ title }}</p>
         <button @click="toggleText" :class="buttonClass">
-            {{ isTextExpanded ? "▴" : "▾" }}</button>
-        <p class="content" :class="contentClass" v-show="isTextExpanded">{{ text }}</p>
+            <div class="expand-textarea-icon" 
+            :style="{ transform: isTextExpanded ? 'rotate(180deg)' : '' }"></div>
+        </button>
+        <p class="expandable-textarea-content" :class="contentClass" v-show="isTextExpanded">{{ text }}</p>
     </div>
 
 </template>
@@ -36,7 +38,7 @@ function toggleText() {
 </script>
 
 <style scoped>
-.expandable-textarea .content {
+.expandable-textarea .expandable-textarea-content {
     word-break: break-all;
     word-wrap: break-word;
     white-space: pre-line;
@@ -46,5 +48,15 @@ function toggleText() {
 
 .expandable-textarea:active {
     transform: none;
+}
+
+.expand-textarea-icon {
+    background-color: #3a251a;
+    margin-top: 8px;
+    width: 14px;
+    height: 14px;
+    margin-right: 10px;
+    clip-path: polygon(50% 100%, 100% 0%, 0% 0%);
+    transition: transform 0.2s ease-out;
 }
 </style>
