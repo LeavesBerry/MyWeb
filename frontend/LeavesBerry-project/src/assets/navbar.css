@@ -89,18 +89,6 @@
     pointer-events: none;
 }
 
-/* Navbar function icons: pixel-aligned to the reference artwork. */
-#scrshot-button .navbar-function-icon {
-    transform: translate(-0.5px, 0.5px);
-}
-
-#collect-button .navbar-function-icon,
-#command-button .navbar-function-icon {
-    width: 15.3px;
-    height: 15.3px;
-    transform: translate(0.5px, 0.5px);
-}
-
 #share-qr-icon,
 #share-link-icon {
     width: 12.6px;
@@ -122,7 +110,6 @@
 }
 
 #screen-shot {
-    margin-top: 10vh;
     width: 70vw;
     height: 70vh;
 }

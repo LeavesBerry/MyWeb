@@ -151,7 +151,6 @@ const linkList = [
 	margin: 0 15px;
 	display: flex;
 	justify-content: center;
-	align-items: center;
 }
 
 .home-link-label {

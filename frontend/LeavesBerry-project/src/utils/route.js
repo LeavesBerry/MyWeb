@@ -5,7 +5,7 @@ import { configModule } from "./config";
 import { pageState, updatePageInfo } from "./page";
 import { userState } from "./user";
 import { apiRequest } from "./request";
-import { navbarModule } from "./navbar";
+import { navbarFuc } from "./navbar";
 import { showTips, tip } from "./base";
 
 export let visitList = [];
@@ -36,7 +36,7 @@ export function routeListener() {
         (newPath) => {
             
             updatePageInfo(route.params.page, `${newPath}`);
-            navbarModule.initColl(newPath)
+            navbarFuc.initColl(newPath)
             
         },
         { flush: "sync", immediate: true }

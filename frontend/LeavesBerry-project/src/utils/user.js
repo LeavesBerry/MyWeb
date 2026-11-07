@@ -2,7 +2,7 @@ import { reactive } from "vue"
 import { showTips } from "./base"
 import { disposeReturn, apiRequest } from "./request"
 import { pageState } from "./page"
-import { navbarModule } from "./navbar"
+import { navbarFuc } from "./navbar"
 import {
     persistConfig,
     restorePersist,
@@ -21,6 +21,17 @@ const DEFAULT_USER_INFO = {
     userEmail: null,
     bio: "你好,世界!",
     userAccessToken: null,
+    avatarUrl: ROOTPATH + "/static/avatar/default_avatar_1.jpg",
+    level: 0,
+    xp: 0
+}
+const VISITOR_USER_INFO = {
+    isLogined: false,
+    userName: "访客",
+    userId: 0,
+    userEmail: null,
+    bio: "你好,世界!",
+    userAccessToken: 'visitor',
     avatarUrl: ROOTPATH + "/static/avatar/default_avatar_1.jpg",
     level: 0,
     xp: 0
@@ -84,7 +95,7 @@ export const userModule = reactive({
         }
         if (token === "visitor") return
         if (!forceRefresh && userState.isLogined && isUserInfoFresh()) {
-            await navbarModule.initColl()
+            await navbarFuc.initColl()
             return
         }
         try {
@@ -96,11 +107,11 @@ export const userModule = reactive({
             }
             this.updateUserInfo(res)
             if (userState.isLogined) {
-                await navbarModule.getAllColl()
+                await navbarFuc.getAllColl()
                 // 开始跨端监听
-                navbarModule.connectCollSSE()
+                navbarFuc.connectCollSSE()
             }
-            await navbarModule.initColl()
+            await navbarFuc.initColl()
         } catch (error) {
             showTips(error)
             throw error
@@ -143,11 +154,7 @@ export const loginModule = reactive({
         pageState.showFilter = false
     },
     visitorEnter() {
-        updatePersistFields(userState, {
-            userAccessToken: "visitor",
-            userId: 0,
-            isLogined: false
-        }, persistConfig)
+        updatePersistFields(userState, { ...VISITOR_USER_INFO }, persistConfig)
         showTips("您已以访客身份进入")
         this.closeLoginWindow()
     },
@@ -190,9 +197,9 @@ export const loginModule = reactive({
         await userModule.initUser({
             forceRefresh: true
         })
-        await navbarModule.getAllColl()
+        await navbarFuc.getAllColl()
         // 建立 SSE
-        navbarModule.connectCollSSE()
+        navbarFuc.connectCollSSE()
         this.rechoose()
         this.closeLoginWindow()
     },
@@ -202,9 +209,9 @@ export const loginModule = reactive({
         }
         finally {
             // 先关闭旧账号 SSE
-            navbarModule.disconnectCollSSE()
+            navbarFuc.disconnectCollSSE()
             // 防止另一个账号读到旧账号收藏
-            navbarModule.clearCollLocal()
+            navbarFuc.clearCollLocal()
             userModule.clear()
             showTips(
                 "您已登出"

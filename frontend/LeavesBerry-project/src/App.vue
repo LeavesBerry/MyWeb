@@ -6,7 +6,7 @@
     <!-------------截图弹窗-------------->
     <div id="screen-shot-window" v-if="pageState.isSrcShot">
       <img id="screen-shot" :src="pageState.srcShot">
-      <button id="close-screen-shot-window-button" @click="navbarModule.cleanScreenShot">×</button>
+      <button id="close-screen-shot-window-button" @click="navbarFuc.cleanScreenShot">×</button>
     </div>
     <!-------------提示-------------->
     <p class="tip" :style="tip.tipStyle">{{ tip.tipText }}</p>
@@ -18,7 +18,7 @@
 
 
     <!-----------------------菜单-------------------------->
-    <div id="menu-box" :class="pageState.isMenuClosed ? 'parent-prevent' : ''" @click="menuModule.toggleMenu"
+    <div id="menu-box" :class="pageState.isMenuClosed ? 'parent-prevent' : ''" @click="menuFuc.toggleMenu"
       :style="pageState.menuBox">
 
       <!------------------用户信息------------------->
@@ -28,9 +28,7 @@
         <p id="bio" @click="userModule.changeBio">{{ userState.bio }}</p>
         <div id="level">
           <p>XP: Lv{{ userState.level }}</p>
-          <div>
-            <line :style="{ width: `${(userState.xp / 1000) * 100}%` }"></line>
-          </div>
+          <div id="xp-process" :style="{ '--progress-width' : xpProgress }"></div>
         </div>
       </div>
 
@@ -156,7 +154,6 @@
     <!-----------------------导航栏-------------------------->
     <div id="navbar" :style="pageState.navbar">
 
-      <!-- 导航栏复古纹样：纯线条 SVG，不遮挡搜索框和功能按钮 -->
       <div class="navbar-decoration" aria-hidden="true">
         <svg class="navbar-ornament-1" viewBox="0 0 1000 80" preserveAspectRatio="none">
           <path class="ornament-line ornament-line--soft" d="M8 5H992 M8 75H992" />
@@ -216,20 +213,20 @@
 
 
       <input id="search-input" type="text" placeholder="查找……" v-model="pageState.searchKey" />
-      <button id="search-button" @click="navbarModule.DoSearch">GO</button>
+      <button id="search-button" @click="navbarFuc.DoSearch">GO</button>
 
       <div id="navbar-fuction-button-box">
         <!-------------指令-------------->
         <button class="navbar-function-button" id="command-button"
           :style="{ color: !pageState.isCmdClosed ? 'red' : 'var(--secondary-color)' }"
-          @click="navbarModule.toggleCmdUI" aria-label="指令">
+          @click="navbarFuc.toggleCmdUI" aria-label="指令">
           <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M8.5 21L15.5 3"
               fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
           </svg>
         </button>
         <!-------------分享-------------->
-        <button class="navbar-function-button" id="share-button" @click="navbarModule.toggleShare"
+        <button class="navbar-function-button" id="share-button" @click="navbarFuc.toggleShare"
           :style="pageState.shareStyle">
           <svg class="navbar-function-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true" style="transform: translateY(3%) scale(0.93);" v-if="pageState.isShareClosed">
@@ -263,16 +260,16 @@
         <!-------------收藏-------------->
         <button class="navbar-function-button" id="collect-button"
           :style="{ color: pageState.isCollected ? 'var(--thirdary-color)' : '' }"
-          @click="navbarModule.toggleColl" aria-label="收藏">
-          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
+          @click="navbarFuc.toggleColl" aria-label="收藏">
+          <svg class="navbar-function-icon" viewBox="0 0 23 23" aria-hidden="true">
             <path d="M12 2.8C12.8 7.8 16.2 11.2 21.2 12C16.2 12.8 12.8 16.2 12 21.2C11.2 16.2 7.8 12.8 2.8 12C7.8 11.2 11.2 7.8 12 2.8Z"
               fill="currentColor"></path>
           </svg>
         </button>
         <!-------------截图-------------->
         <button class="navbar-function-button" id="scrshot-button"
-          @click="navbarModule.createScreenshot" aria-label="截图">
-          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
+          @click="navbarFuc.createScreenshot" aria-label="截图">
+          <svg class="navbar-function-icon" viewBox="0 0 26 23" aria-hidden="true">
             <rect x="4.5" y="4.5" width="15" height="15" rx="0.8"
               fill="none" stroke="currentColor" stroke-width="2"></rect>
             <path d="M19.5 4.5V19.5H4.5Z" fill="currentColor"></path>
@@ -280,7 +277,7 @@
         </button>   
         <!-------------主题-------------->
         <button class="navbar-function-button" id="theme-button"
-          @click="navbarModule.toggleTheme" aria-label="切换颜色主题">
+          @click="navbarFuc.toggleTheme" aria-label="切换颜色主题">
           <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
             
           </svg>
@@ -290,11 +287,11 @@
     <!------------------指令面板------------------->
     <div id="command-menu" v-if="!pageState.isCmdClosed">
       <p class="none-select" id="command-title">指令面板</p>
-      <button class="none-select" id="close-command" @click="navbarModule.toggleCmdUI">×</button>
-      <input id="cmd-input" v-model="pageState.cmdInputValue" @keyup.enter="navbarModule.executeCmd(cmdOutputBox)"
+      <button class="none-select" id="close-command" @click="navbarFuc.toggleCmdUI">×</button>
+      <input id="cmd-input" v-model="pageState.cmdInputValue" @keyup.enter="navbarFuc.executeCmd(cmdOutputBox)"
       placeholder="请输入指令 | 按键盘<Enter>或右侧<RUN>执行">
       <button class="none-select"
-      id="execute-cmd-button" @click="navbarModule.executeCmd(cmdOutputBox)">RUN</button>
+      id="execute-cmd-button" @click="navbarFuc.executeCmd(cmdOutputBox)">RUN</button>
       <div id="cmd-output-box" ref="cmdOutputBox">
         <p id="cmd-output">{{ pageState.cmdOutputText }}</p>
       </div>
@@ -355,10 +352,10 @@
   </div>
 </template>
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, computed } from 'vue';
 import {
   tip, onGlobalClick, useGoPage,
-  navbarModule, menuModule, pageState, initPage,
+  navbarFuc, menuFuc, pageState, initPage,
   userState, userModule, loginModule, debounce, updateAspectRatio
 } from './utils/index';
 import { useHead } from "@vueuse/head"
@@ -367,6 +364,11 @@ import CopyRight from './components/CopyRight.vue';
 const { goPage, backPage, goPageByName } = useGoPage()
 
 const cmdOutputBox = ref(null)
+
+const xpProgress = computed(() => {
+  const val = (userState.xp / 1000) * 100
+  return Math.max(0, Math.min(100, val)) + '%'
+})
 
 useHead({
   title: () => pageState.currentTitle,
@@ -391,7 +393,7 @@ onMounted(async () => {
 
 
 onUnmounted(() => {
-  navbarModule.disconnectCollSSE()
+  navbarFuc.disconnectCollSSE()
   window.removeEventListener(
     'click',
     onGlobalClick

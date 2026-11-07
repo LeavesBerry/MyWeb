@@ -36,7 +36,7 @@
 							</svg>
 						</button>
 							
-						<button @click.stop.prevent="copyText(item.url)">
+						<button @click.stop.prevent="copyText(`${ROOTPATH}${item.url}`)">
 							<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" 
 								id="share-link-icon" style="transform: scale(1.5) 
 								translateY(8%) translateX(-10%);">

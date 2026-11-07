@@ -1,7 +1,7 @@
 import { reactive } from "vue";
 import { startTimer, routeListener } from "./route";
 import { updateAspectRatio } from "./base";
-import { navbarModule } from "./navbar";
+import { navbarFuc } from "./navbar";
 
 // 页面状态
 export const pageState = reactive({
@@ -87,7 +87,7 @@ export function initPage() {
     routeListener()
     startTimer()
     updateAspectRatio()
-    navbarModule.initTheme()
+    navbarFuc.initTheme()
 }
 
 export function updatePageInfo(pageName, fullPath) {

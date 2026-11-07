@@ -54,30 +54,6 @@ html {
 	width: 2px;
 }
 
-@font-face {
-	font-family: "Harmony";
-	src: url("/font/HarmonyOS_Sans_SC_Black.woff2") format("woff2");
-	font-weight: 600;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Harmony";
-	src: url("/font/HarmonyOS_Sans_SC.woff2") format("woff2");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "Harmony";
-	src: url("/font/HarmonyOS_Sans_SC_Bold.woff2") format("woff2");
-	font-weight: 800;
-	font-style: normal;
-	font-display: swap;
-}
-
 body {
 	overflow-x: hidden;
 	background-color: var(--primary-color);
@@ -100,7 +76,7 @@ label,
 div,
 p,
 h1,h2,h3 {
-	font-family: 'Harmony';
+	font-family: 'HarmonyOSMy';
 }
 
 button {
@@ -125,9 +101,9 @@ button:active {
 	position: relative;
 	top: var(--navbar-height);
 	height: fit-content;
+	display: flex;
 	align-items: center;
 	flex-direction: column;
-	justify-items: center;
 }
 
 .parent-prevent * {

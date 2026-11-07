@@ -1,8 +1,8 @@
 import { useGoPage } from "./route"
 import { showTips, createQRCode, copyText } from "./base"
 import { pageState } from "./page"
-import { menuModule } from "./menu"
-import { navbarModule } from "./navbar"
+import { menuFuc } from "./menu"
+import { navbarFuc } from "./navbar"
 import { userState } from "./user"
 import { ROOTPATH } from "../router"
 import { visitList } from "./route"
@@ -60,8 +60,8 @@ export const cmdHandler = {
     // ------------------------------
     print: function (item, field) {
         const printableObject = {
-            navbar: navbarModule,
-            menu: menuModule,
+            navbar: navbarFuc,
+            menu: menuFuc,
             page: pageState,
             user: userState,
             visit: visitList
@@ -104,12 +104,12 @@ export const cmdHandler = {
         switch (state) {
             case '0':
                 if (!pageState.isMenuClosed) {
-                    menuModule.toggleMenu()
+                    menuFuc.toggleMenu()
                 }
                 return "已关闭菜单"
             case '1':
                 if (pageState.isMenuClosed) {
-                    menuModule.toggleMenu()
+                    menuFuc.toggleMenu()
                 }
                 return "已打开菜单"
         }

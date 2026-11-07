@@ -1,7 +1,6 @@
 import { pageState } from "./page"
-import { du } from "./base"
 
-export const menuModule = {
+export const menuFuc = {
     toggleMenu() {
         if (pageState.isMenuClosed) {
             pageState.leftUp = { transform: 'scale(0.8)' }

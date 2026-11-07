@@ -8,7 +8,7 @@ import { ROOTPATH } from "../router"
 import router from "../router"
 import api from "./api"
 
-export const navbarModule = {
+export const navbarFuc = {
     // 搜索
     DoSearch() {
         console.log('搜索:', pageState.searchKey);
@@ -99,7 +99,7 @@ export const navbarModule = {
 
                 if (response.status === 401) {
                     try {
-                        await navbarModule.getAllColl()
+                        await navbarFuc.getAllColl()
                     } catch {
                         // Axios interceptor 处理刷新失败
                     }
@@ -112,7 +112,7 @@ export const navbarModule = {
                     throw new Error(`SSE error: ${response.status}`)
                 }
 
-                await navbarModule.getAllColl()
+                await navbarFuc.getAllColl()
 
                 const reader = response.body.getReader()
                 const decoder = new TextDecoder()
@@ -150,7 +150,7 @@ export const navbarModule = {
                         // 收藏发生变化
                         // ----------------------
                         if (eventName === 'coll_changed') {
-                            void navbarModule.getAllColl().catch(error => {
+                            void navbarFuc.getAllColl().catch(error => {
                                 showTips(`同步收藏失败${error}`)}) 
                         }
                         if (eventName === 'heartbeat') continue
@@ -244,7 +244,7 @@ export const navbarModule = {
             localStorage.removeItem('coll_list_cache')
 
             // 更新当前页面收藏按钮
-            await navbarModule.initColl()
+            await navbarFuc.initColl()
 
             // 如果当前正打开 Collect.vue，
             // 通知收藏页立刻刷新显示。

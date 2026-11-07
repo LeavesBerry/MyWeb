@@ -42,7 +42,6 @@ import { configModule, du } from '../utils';
     box-sizing: border-box;
     transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
     justify-content: center;
-    align-items: center;
     flex-direction: column;
     display: flex;
 }

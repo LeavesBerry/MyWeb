@@ -1,7 +1,7 @@
 import { reactive, ref } from "vue";
 import { pageState } from "./page";
-import { navbarModule } from "./navbar";
-import { menuModule } from "./menu";
+import { navbarFuc } from "./navbar";
+import { menuFuc } from "./menu";
 import * as QRCode from "qrcode"
 
 
@@ -139,9 +139,9 @@ export function onGlobalClick(e) {
     const isClickMenu = menuBox?.contains(e.target);
 
     if (!pageState.isShareClosed && !isClickShare) {
-        navbarModule.toggleShare();
+        navbarFuc.toggleShare();
     }
     if (!pageState.isMenuClosed && !isClickMenu) {
-        menuModule.toggleMenu();
+        menuFuc.toggleMenu();
     }
 }

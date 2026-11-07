@@ -1,7 +1,7 @@
 import { reactive } from "vue";
 import { pageState } from "./page";
 import api from "./api";
-import { navbarModule } from "./navbar"
+import { navbarFuc } from "./navbar"
 import { apiRequest } from "./request";
 import { visitList } from "./route";
 import router from "../router";
@@ -59,7 +59,7 @@ export const configModule = reactive({
         await router.replace({
             hash: ''
         })
-        navbarModule.initColl();
+        navbarFuc.initColl();
         
     },
 
@@ -68,7 +68,7 @@ export const configModule = reactive({
         await router.push({
             hash: `#?config_index=${id}`
         })
-        navbarModule.initColl();
+        navbarFuc.initColl();
         if (this.contentId !== id) {
             let contentCache = sessionStorage.getItem(`${field}_content_cache_${id}`)
             if (!contentCache) {
@@ -76,7 +76,7 @@ export const configModule = reactive({
                 this.contentHtml = disposeMarkDown(res.data.main_md);
                 this.contentId = id;
                 this.contentTitle = res.data.title;
-                pageState.currentTitle = '叶果的木屋 | ' + this.contentTitle;
+                pageState.currentTitle = this.contentTitle + ' | 叶果的木屋';
                 pageState.currentDesc = this.contentDesc = res.data.desc;
                 pageState.currentType = this.contentType = fieldTypeConfig[field] ?? "other";        
                 
@@ -93,13 +93,13 @@ export const configModule = reactive({
                 this.contentHtml = disposeMarkDown(contentCache.contentMd);
                 this.contentId = id;
                 this.contentTitle = contentCache.contentTitle;
-                pageState.currentTitle =  '叶果的木屋 | ' + this.contentTitle;
+                pageState.currentTitle =  this.contentTitle + ' | 叶果的木屋';
                 pageState.currentDesc = this.contentDesc = contentCache.contentDesc;
                 pageState.currentType = this.contentType = contentCache.contentType;
             }
         }
         else {
-            pageState.currentTitle =  '叶果的木屋 | ' +  this.currentTitle;
+            pageState.currentTitle =  this.currentTitle + ' | 叶果的木屋';
             pageState.currentDesc = this.currentDesc;
             pageState.currentType = this.currentType;
         }
