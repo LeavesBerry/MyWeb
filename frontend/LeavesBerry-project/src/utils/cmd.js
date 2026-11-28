@@ -114,13 +114,9 @@ export const cmdHandler = {
     // ------------------------------
     // 缓存有关
     // ------------------------------
-    clean: function (item, storage) {
-        if (item == "all") {
-            getStorage(storage).clear()
-            return `已移除所有本地储存`
-        }
-        else if (getStorage(storage).getItem(item)) {
-            getStorage(storage).removeItem(item)
+    clean: function (item) {
+        if (localDB.getCache(item)) {
+            localDB.deleteCache(item)
             return `已移除本地储存:${item}`
         }
         else {

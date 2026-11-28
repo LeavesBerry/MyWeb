@@ -31,7 +31,7 @@ function handleItemClick(sn, type) {
 
 <style scoped>
 .sidebar {
-    width: 25vw;
+    width: var(--sidebar-width);
     height: 100vh;
     position: fixed;
     top: var(--navbar-height);
@@ -39,6 +39,10 @@ function handleItemClick(sn, type) {
     left: 0;
     box-shadow: 0 10px 25px rgba(180, 145, 80, 1);
     z-index: 15;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
 }
 
 .sidebar * {
@@ -47,8 +51,8 @@ function handleItemClick(sn, type) {
 }
 
 .sidebar-config {
-    width: 23vw;
-    height: var(--navbar-height);
+    width: calc(0.75 * var(--sidebar-width));
+    height: fit-content;
     background-color: var(--primary-color);
     border: 1px solid var(--secondary-color);
     border-radius: 13.7px;
@@ -56,22 +60,28 @@ function handleItemClick(sn, type) {
     justify-content: center;
     align-items: center;
     margin-top: 9.14px;
-    margin-left: 1vw;
     position: relative;
     overflow: hidden;
+    padding: 15px 0;
 }
 
 .sidebar-config-text {
     position: relative;
+    white-space: nowrap;
     display: inline-block;
+    height: fit-content;
     z-index: 2;
     color: var(--secondary-color);
     font-size: 16px;
     font-weight: 600;
     position: relative;
+    margin-top: 5%;
     overflow: hidden;
     letter-spacing: 10px;
     transition: color 0.3s ease;
+    text-align: center;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
 }
 
 .sidebar-config::before {
@@ -87,6 +97,8 @@ function handleItemClick(sn, type) {
 .sidebar-config-text::after {
     content: attr(data-text);
     position: absolute;
+    height: fit-content;
+    margin-top: 5%;
     top: 0;
     left: 0;
     color: var(--primary-color);

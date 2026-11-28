@@ -115,10 +115,13 @@ onMounted(async () => {
 
 <style scoped>
 #anno-date {
-	width: 250px;
-	text-align: left;
+	width: 90%;
+	text-align: right;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+	overflow: hidden;
 	position: absolute;
-	right: 0;
+	right: 10%;
 	top: 50%;
 	font-size: 18.3px;
 	color: #706048;

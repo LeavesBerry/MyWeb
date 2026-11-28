@@ -1,8 +1,8 @@
 .item-box {
     position: absolute;
     top: 0;
-    left: 28vw;
-    width: 70vw;
+    left: var(--sidebar-width);
+    width: calc(100vw - var(--sidebar-width));
     height: auto;
     display: flex;
     flex-direction: column;
@@ -18,7 +18,7 @@
 }
 
 .item {
-    width: 70vw;
+    width: calc(100vw - var(--sidebar-width) - 15px);;
     background-color: var(--primary-color);
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
     border: 0.5px solid #b09b5d;
@@ -28,7 +28,7 @@
     border-radius: 9.1px;
     text-decoration: none;
     z-index: 2;
-    -webkit-user-select: none;
+    overflow: hidden;
     user-select: none;
     cursor: pointer;
     transition: transform  0.2s cubic-bezier(0.34,1.56,0.64,1);
@@ -39,8 +39,13 @@
 }
 
 .item-title {
-    width: fit-content;
-    height: auto;
+    width: 90%;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    line-height: 30px;
+    height: 30px;
     font-size: 27.4px;
     color: var(--secondary-color);
     font-weight: 800;
@@ -50,12 +55,16 @@
 }
 
 .item-desc {
-    width: fit-content;
-    height: auto;
+    width: 90%;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    line-height: 20px;
+    height: 20px;
     font-size: 18.3px;
     color: var(--secondary-color);
-    font-weight: 400;
-    
+    font-weight: 400;  
     position: absolute;
     top: 55%;
     left: 7%;

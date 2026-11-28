@@ -221,10 +221,13 @@ onUnmounted(() => {
 
 <style scoped>
 #email-date {
-	width: 250px;
-	text-align: left;
+	width: 90%;
+	text-align: right;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+	overflow: hidden;
 	position: absolute;
-	right: 0;
+	right: 10%;
 	top: 50%;
 	font-size: 18.3px;
 	color: #706048;
@@ -235,9 +238,9 @@ onUnmounted(() => {
 }
 
 #email-title-input {
-	width: 65vw;
+	width: 90%;
 	height: 36.56px;
-	border-radius: 22.85px 22.85px 0 0;
+	border-radius: 4px 4px 0 0;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
 	line-height: 36.56px;
@@ -258,9 +261,9 @@ onUnmounted(() => {
 }
 
 #recipient-input {
-	width: 65vw;
+	width: 90%;
 	height: 36.56px;
-	border-radius: 0 0 22.85px 22.85px;
+	border-radius: 0 0 4px 4px;
 	border: 3px solid var(--secondary-color);
 	text-align: center;
 	line-height: 36.56px;
@@ -281,9 +284,9 @@ onUnmounted(() => {
 }
 
 #main-text-input {
-	width: 65vw;
+	width: 90%;
 	height: fit-content;
-	border-radius: 22.85px;
+	border-radius: 4px;
 	border: 3px solid var(--secondary-color);
 	text-align: left;
 	padding: 4.6px 1% 4.6px 1%;
@@ -314,7 +317,7 @@ onUnmounted(() => {
 }
 
 #send-email-button {
-	width: 65vw;
+	width: 90%;
 	height: 36.56px;
 	border-radius: 22.85px;
 	border: 3px solid var(--secondary-color);
@@ -332,7 +335,7 @@ onUnmounted(() => {
 #tip-box {
 	position: relative;
 	margin-top: 18.3px;
-	width: 65vw;
+	width: 84vw;
 	height: auto;
 	justify-items: left;
 }
@@ -359,7 +362,7 @@ onUnmounted(() => {
 
 @media (min-width: 1px) and (orientation: portrait) {
 	.item {
-		height: 320px;
+		height: 137.1px;
 	}
 	#email-date {
 		position: absolute;

@@ -41,10 +41,11 @@ async function getProto() {
             const data = await res.json() 
             applyProto(data)
             await localDB.setCache("proto_cache", {
-                sum: protoSumList.value,
-                detail: protoDetail.value
+                sum: toRaw(protoSumList.value),
+                detail: toRaw(protoDetail.value)
             })
-        } catch {
+        } catch (e) {
+            console.log(e)
             const res = await apiRequest.getTextResourse("proto")
 
             if (!disposeReturn(res)) {

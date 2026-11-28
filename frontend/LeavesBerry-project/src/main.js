@@ -31,95 +31,71 @@ api.interceptors.request.use(config => {
 
 window.axios = axios
 
-let isRefreshing = false;
-let requestQueue = [];
+let isRefreshing = false
+let requestQueue = []
 
 api.interceptors.response.use(
-    response => response,
-
-    async error => {
-        if (!error.response) {
-            return Promise.reject(error);
-        }
-
-        const originalRequest = error.config;
-
-        if (
-            error.response.status !== 401 ||
-            originalRequest._retry
-        ) {
-            return Promise.resolve({
-                data: null,
-                status: 401
-            });
-        }
-
-        if (isRefreshing) {
-            return new Promise((resolve, reject) => {
-                requestQueue.push({
-                    resolve,
-                    reject,
-                    config: originalRequest
-                });
-            });
-        }
-
-        originalRequest._retry = true;
-        isRefreshing = true;
-
-        try {
-            const result = await refreshApi.post(
-                "/api/refreshToken"
-            );
-
-            const newAccessToken =
-                result.data.access_token;
-
-            await updatePersistFields(
-                userState,
-                {
-                    userAccessToken: newAccessToken
-                },
-                persistConfig
-            );
-
-            requestQueue.forEach(({ resolve, config }) => {
-                config.headers.Authorization =
-                    `Bearer ${newAccessToken}`;
-
-                resolve(api(config));
-            });
-
-            requestQueue = [];
-
-            originalRequest.headers.Authorization =
-                `Bearer ${newAccessToken}`;
-
-            return api(originalRequest);
-        } catch (refreshError) {
-            loginModule.openLoginWindow();
-
-            await updatePersistFields(
-                userState,
-                {
-                    userAccessToken: null,
-                    isLogined: false
-                },
-                persistConfig
-            );
-
-            requestQueue.forEach(({ reject }) => {
-                reject(refreshError);
-            });
-
-            requestQueue = [];
-
-            return Promise.reject(refreshError);
-        } finally {
-            isRefreshing = false;
-        }
+  _response_ => _response_,
+  async _error_ => {
+    if (!_error_.response) {
+      return Promise.reject(_error_)
     }
-);
+    const originalRequest = _error_.config
+
+
+    if (_error_.response.status !== 401 || originalRequest._retry) {
+      return Promise.reject(_error_)
+    }
+
+    if (isRefreshing) {
+      return new Promise((resolve, reject) => {
+        requestQueue.push({ resolve, reject, config: originalRequest })
+      })
+    }
+
+    originalRequest._retry = true
+    isRefreshing = true
+
+    try {
+      const result = await refreshApi.post("/api/refreshToken", {}, {
+        _retry: true
+      })
+
+      const newAccessToken = result.data.access_token
+      await updatePersistFields(userState, {
+        userAccessToken: newAccessToken,
+      }, persistConfig)
+
+      requestQueue.forEach(({ resolve, reject, config }) => {
+        config.headers = config.headers || {}
+        config.headers.Authorization = `Bearer ${newAccessToken}`
+        resolve(api(config))
+      })
+      requestQueue = []
+
+      originalRequest.headers = originalRequest.headers || {}
+      originalRequest.headers.Authorization = `Bearer ${newAccessToken}`
+      return api(originalRequest)
+
+    } catch (refreshError) {
+      loginModule.openLoginWindow()
+      await updatePersistFields(userState, {
+        userAccessToken: null,
+        isLogined: false
+      }, persistConfig)
+
+      requestQueue.forEach(({ reject }) => {
+        reject(refreshError)
+      })
+      requestQueue = []
+
+      return Promise.reject(refreshError)
+    } finally {
+      isRefreshing = false
+    }
+  }
+)
+
 
 
 app.use(router)
