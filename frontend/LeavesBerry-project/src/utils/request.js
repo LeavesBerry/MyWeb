@@ -119,6 +119,23 @@ export const apiRequest = {
             recipient_email: recipientEmail ?? null
         });
         return res.data
+    },
+
+    async getEssayInfo(essayType, essayLot, essayTag) {
+        const res = await api.post('/api/getEssayInfo', {
+            essay_type: essayType,
+            essay_lot: essayLot,
+            essay_tag: essayTag
+        });
+        return res.data
+    },
+
+    async getMaxPage(essayType, essayTag) {
+        const res = await api.post('/api/getMaxPage', {
+            essay_type: essayType,
+            essay_tag: essayTag
+        });
+        return res.data
     }
 }
 
@@ -129,7 +146,7 @@ export function disposeReturn(data) {
         return true;
     }
     if (data.xp_change) {
-        userModule.changeXp(data.xp_change)
+        void userModule.changeXp(data.xp_change)
     }
     if (data.msg) {
         showTips(data.msg);

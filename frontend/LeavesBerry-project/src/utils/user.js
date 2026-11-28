@@ -11,9 +11,8 @@ import {
     removePersistFields
 } from "./persist"
 import { ROOTPATH } from "../router"
+import { localDB } from "./cache"
 
-const USER_INFO_UPDATED_AT_KEY = "userInfoUpdatedAt"
-const USER_INFO_CACHE_DURATION = 10 * 60 * 1000
 const DEFAULT_USER_INFO = {
     isLogined: false,
     userName: "未登录",
@@ -39,33 +38,15 @@ const VISITOR_USER_INFO = {
 
 export const userState = reactive({ ...DEFAULT_USER_INFO })
 
-restorePersist(userState, persistConfig)
-setupPersist(userState, persistConfig)
-
-function markUserInfoFresh() {
-    localStorage.setItem(USER_INFO_UPDATED_AT_KEY, String(Date.now()))
-}
-
-function isUserInfoFresh() {
-    const updatedAt = Number(localStorage.getItem(USER_INFO_UPDATED_AT_KEY))
-    return Number.isFinite(updatedAt)
-        && updatedAt > 0
-        && Date.now() - updatedAt < USER_INFO_CACHE_DURATION
-}
-
-function clearUserInfoFreshness() {
-    localStorage.removeItem(USER_INFO_UPDATED_AT_KEY)
-}
-
 export const userModule = reactive({
     getToken() {
         return userState.userAccessToken
     },
-    setToken(token) {
-        updatePersistFields(userState, { userAccessToken: token }, persistConfig)
+    async setToken(token) {
+        await updatePersistFields(userState, { userAccessToken: token }, persistConfig)
     },
-    updateUserInfo(data) {
-        updatePersistFields(userState, {
+    async updateUserInfo(data) {
+        await updatePersistFields(userState, {
             userName: data.user_name,
             userId: data.user_id,
             userEmail: data.user_email,
@@ -75,26 +56,27 @@ export const userModule = reactive({
             xp: data.xp,
             isLogined: data.is_logined
         }, persistConfig)
-        markUserInfoFresh()
     },
-    resetUserInfo() {
-        updatePersistFields(userState, { ...DEFAULT_USER_INFO }, persistConfig)
-        clearUserInfoFreshness()
-        localStorage.clear('coll_list_cache')
+    async resetUserInfo() {
+        await updatePersistFields(userState, { ...DEFAULT_USER_INFO }, persistConfig)
+        await localDB.clearExpiredCache()
+        await localDB.deleteCache('coll_list_cache')
     },
-    clear() {
-        this.resetUserInfo()
-        removePersistFields(Object.keys(persistConfig), persistConfig)
-        clearUserInfoFreshness()
+    async clear() {
+        await this.resetUserInfo()
+        await removePersistFields(Object.keys(persistConfig), persistConfig)
+        await localDB.clearExpiredCache()
     },
     async initUser({ forceRefresh = false } = {}) {
+        await restorePersist(userState, persistConfig)
+        await setupPersist(userState, persistConfig)
         const token = this.getToken()
         if (!token) {
             loginModule.openLoginWindow()
             return
         }
         if (token === "visitor") return
-        if (!forceRefresh && userState.isLogined && isUserInfoFresh()) {
+        if (!forceRefresh && userState.isLogined) {
             await navbarFuc.initColl()
             return
         }
@@ -105,7 +87,7 @@ export const userModule = reactive({
                 loginModule.openLoginWindow()
                 return
             }
-            this.updateUserInfo(res)
+            await this.updateUserInfo(res)
             if (userState.isLogined) {
                 await navbarFuc.getAllColl()
                 // 开始跨端监听
@@ -118,12 +100,12 @@ export const userModule = reactive({
         }
     },
     async changeBio() { },
-    changeXp(change) {
+    async changeXp(change) {
         const oldLevel = userState.level
         const totalXp = 1000 * userState.level + userState.xp + change
         const newLevel = Math.floor(totalXp / 1000)
         const newXp = totalXp % 1000
-        updatePersistFields(userState, {
+        await updatePersistFields(userState, {
             level: newLevel,
             xp: newXp
         }, persistConfig)
@@ -153,8 +135,8 @@ export const loginModule = reactive({
         this.window = { display: "none" }
         pageState.showFilter = false
     },
-    visitorEnter() {
-        updatePersistFields(userState, { ...VISITOR_USER_INFO }, persistConfig)
+    async visitorEnter() {
+        await updatePersistFields(userState, { ...VISITOR_USER_INFO }, persistConfig)
         showTips("您已以访客身份进入")
         this.closeLoginWindow()
     },
@@ -191,15 +173,12 @@ export const loginModule = reactive({
         if (disposeReturn(res)) {
             return
         }
-        userModule.setToken(
+        await userModule.setToken(
             res.access_token
         )
         await userModule.initUser({
             forceRefresh: true
         })
-        await navbarFuc.getAllColl()
-        // 建立 SSE
-        navbarFuc.connectCollSSE()
         this.rechoose()
         this.closeLoginWindow()
     },
@@ -211,8 +190,8 @@ export const loginModule = reactive({
             // 先关闭旧账号 SSE
             navbarFuc.disconnectCollSSE()
             // 防止另一个账号读到旧账号收藏
-            navbarFuc.clearCollLocal()
-            userModule.clear()
+            await navbarFuc.clearCollLocal()
+            await userModule.clear()
             showTips(
                 "您已登出"
             )

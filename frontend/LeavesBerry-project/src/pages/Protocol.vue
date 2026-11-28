@@ -22,60 +22,61 @@
 </template>
 
 <script setup>
-import { apiRequest, disposeReturn } from '../utils'
-import { ref, onMounted, onUnmounted } from 'vue'
+import { apiRequest, disposeReturn, localDB } from '../utils'
+import { ref, onMounted, onUnmounted, toRaw } from 'vue'
 
 const protoSumList = ref([])
 const protoDetail = ref("")
-let isUnmounted = false
 
 function applyProto(data) {
-    if (isUnmounted) return
 
     protoSumList.value = Array.isArray(data?.sum) ? data.sum : []
     protoDetail.value = data?.detail ?? ""
 }
 
 async function getProto() {
-    const protoCache = sessionStorage.getItem("proto_cache")
-
-    if (protoCache) {
+    async function backFetch() {
         try {
-            applyProto(JSON.parse(protoCache))
-            return
-        }
-        catch {
-            sessionStorage.removeItem("proto_cache")
-        }
-    }
-
-    try {
-        const res = await fetch('/text/proto.json')
-        const data = await res.json() 
-        applyProto(data)
-    } catch {
-        const res = await apiRequest.getTextResourse("proto")
-        if (isUnmounted) return
-
-        if (!disposeReturn(res)) {
-            applyProto(res)
-            sessionStorage.setItem("proto_cache", JSON.stringify({
+            const res = await fetch('/text/proto.json')
+            const data = await res.json() 
+            applyProto(data)
+            await localDB.setCache("proto_cache", {
                 sum: protoSumList.value,
                 detail: protoDetail.value
-            }))
+            })
+        } catch {
+            const res = await apiRequest.getTextResourse("proto")
+
+            if (!disposeReturn(res)) {
+                applyProto(res)
+                await localDB.setCache("proto_cache", {
+                    sum: toRaw(protoSumList.value),
+                    detail: toRaw(protoDetail.value)
+                })
+            }    
         }    
     }
+    const raw = await localDB.getCache("proto_cache", true)
 
-    
+    if (raw && raw.length !==0) {
+        try {
+            applyProto(raw)
+        }
+        catch {
+            await backFetch()
+            await localDB.deleteCache("proto_cache")
+        }
+    }
+    else {
+        await backFetch()
+        if (raw) await localDB.deleteCache("proto_cache")
+    }
 }
 
 onMounted(async () => {
     await getProto()
 })
 
-onUnmounted(() => {
-    isUnmounted = true
-})
 </script>
 
 <style scoped>

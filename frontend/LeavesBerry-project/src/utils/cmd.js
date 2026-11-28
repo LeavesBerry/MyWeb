@@ -6,12 +6,9 @@ import { navbarFuc } from "./navbar"
 import { userState } from "./user"
 import { ROOTPATH } from "../router"
 import { visitList } from "./route"
+import { localDB } from "./cache"
 
 const { goPage } = useGoPage()
-
-function getStorage(type = "local") {
-    return type === "session" ? sessionStorage : localStorage
-}
 
 
 export const cmdHandler = {
@@ -130,7 +127,7 @@ export const cmdHandler = {
             return `本地储存:${item}不存在`
         }
     },
-    cache: function (item, storage) {
-        return `查找的缓存:${JSON.stringify(getStorage(storage).getItem(item))}`
+    cache: async function (key) {
+        return `查找的缓存:${await localDB.getCache(key)}`
     },
 }

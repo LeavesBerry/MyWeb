@@ -84,7 +84,8 @@ import { ref, reactive, onUnmounted, onMounted } from 'vue'
 import Sidebar from '../components/Sidebar.vue'
 import {
     apiRequest, userState, disposeReturn, showTips, currentSidebarConfig,
-    updatePersistFields, persistConfig, debounce
+    updatePersistFields, persistConfig, debounce,
+    localDB
 } from '../utils/index.js'
 
 const setTypeList = [
@@ -315,7 +316,7 @@ const avatarModule = {
 
         const res = await apiRequest.changeAvatar(blob)
         if (!disposeReturn(res)) {
-            const updateRes = updatePersistFields(userState, { avatarUrl: res.avatar_url }, persistConfig)
+            const updateRes = await updatePersistFields(userState, { avatarUrl: res.avatar_url }, persistConfig)
             if (updateRes.skipped.length > 0) {
                 console.warn(updateRes.skipped)
             }
@@ -353,7 +354,7 @@ const bioModule = {
 
         const res = await apiRequest.changeBio(bioInputValue.value)
         if (!disposeReturn(res)) {
-            const updateRes = updatePersistFields(userState, { bio: bioInputValue.value }, persistConfig)
+            const updateRes = await updatePersistFields(userState, { bio: bioInputValue.value }, persistConfig)
             if (updateRes.skipped.length > 0) {
                 console.warn(updateRes.skipped)
             }
@@ -371,7 +372,7 @@ const bioModule = {
                 break;
         }
 
-        const cache = sessionStorage.getItem(`${type}_cache_${selectedJsonIndex}`)
+        const cache = localDB.getCache(`${type}_cache_${selectedJsonIndex}`)
         let bioList = []
         if (cache) {
             bioList = JSON.parse(cache)
@@ -379,7 +380,7 @@ const bioModule = {
         else {
             const bios = await fetch(`/text/${type}/${type}_${selectedJsonIndex}.json`)
             bioList = await bios.json()
-            sessionStorage.setItem(`${type}_cache_${selectedJsonIndex}`, JSON.stringify(bioList))
+            localDB.setCache(`${type}_cache_${selectedJsonIndex}`, bioList)
         }
         const index = Number(Math.floor(Math.random() * bioList.length))
         bioInputValue.value = bioList[index]
@@ -399,7 +400,7 @@ async function changeName() {
 
         const res = await apiRequest.changeName(nameInputValue.value)
         if (!disposeReturn(res)) {
-            const updateRes = updatePersistFields(userState, { userName: nameInputValue.value }, persistConfig)
+            const updateRes = await updatePersistFields(userState, { userName: nameInputValue.value }, persistConfig)
             if (updateRes.skipped.length > 0) {
                 console.warn(updateRes.skipped)
             }
@@ -425,7 +426,7 @@ async function changeEmail() {
         }
         const res = await apiRequest.changeEmail(emailInputValue.value, passwordInputValue.value)
         if (!disposeReturn(res)) {
-            const updateRes = updatePersistFields(userState, { userEmail: emailInputValue.value }, persistConfig)
+            const updateRes = await updatePersistFields(userState, { userEmail: emailInputValue.value }, persistConfig)
             if (updateRes.skipped.length > 0) {
                 console.warn(updateRes.skipped)
             }

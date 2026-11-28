@@ -68,7 +68,7 @@ import api from "../utils/api"
 import {
 	userState, copyText, createQRCode, classifyGroup,
 	currentSidebarConfig, showTips, useGoPage, apiRequest,
-	disposeReturn
+	disposeReturn, localDB
 } from "../utils/index";
 import { ROOTPATH } from "../router/index.js";
 import { ref, onMounted, onUnmounted } from "vue"
@@ -77,18 +77,16 @@ let navList = []
 let groupMap = new Map()
 const currentConfig = ref([])
 const { goPage } = useGoPage()
-let isUnmounted = false
 
 const collTypeList = [
 	{ index: 0, typeKey: "all", label: "所有", id: "all" },
 	{ index: 1, typeKey: "essay", label: "文章", id: "essay" },
-	{ index: 2, typeKey: "good", label: "商品", id: "good" },
+	{ index: 2, typeKey: "good", label: "??", id: "good" },
 	{ index: 3, typeKey: "music", label: "音乐", id: "music" },
 	{ index: 4, typeKey: "other", label: "其他", id: "other" }
 ]
 
 function applyCollList(data) {
-	if (isUnmounted) return
 
 	const list = Array.isArray(data) ? data : []
 	navList = list
@@ -113,8 +111,6 @@ function applyCollList(data) {
 async function getAllColl() {
 	if (!userState.isLogined) return
 
-	if (isUnmounted) return
-
 	const res = await api.get('/api/getAllColl')
 
 	applyCollList(res.data)
@@ -123,7 +119,6 @@ async function getAllColl() {
 async function cancelColl(url) {
 	if (!userState.isLogined) return
 
-	const oldMap = groupMap
 	const oldNavList = navList
 	const oldConfig = currentConfig.value
 
@@ -134,21 +129,12 @@ async function cancelColl(url) {
 		groupMap = classifyGroup(navList, 'type')
 
 		const res = await apiRequest.toggleColl(url)
-		if (isUnmounted) return
 
 		if (!disposeReturn(res)) {
 			let coll_info =
-				JSON.parse(
-					localStorage.getItem(
-						'coll_info'
-					) || '[]'
-				)
+				await localDB.getCache('coll_info') || []
 			let coll_url =
-				JSON.parse(
-					localStorage.getItem(
-						'coll_url'
-					) || '[]'
-				)
+				await localDB.getCache('coll_url') || []
 			coll_info =
 				coll_info.filter(
 					item =>
@@ -159,19 +145,8 @@ async function cancelColl(url) {
 					itemUrl =>
 						itemUrl !== url
 				)
-			localStorage.setItem(
-				'coll_info',
-				JSON.stringify(
-					coll_info
-				)
-			)
-
-			localStorage.setItem(
-				'coll_url',
-				JSON.stringify(
-					coll_url
-				)
-			)
+			await localDB.setCache('coll_info', coll_info)
+			await localDB.setCache('coll_url', coll_url)
 
 		}
 		else {
@@ -181,8 +156,6 @@ async function cancelColl(url) {
 		}
 	}
 	catch (e) {
-		console.log(e)
-		if (!isUnmounted) showTips(e)
 		navList = oldNavList
 		currentConfig.value = oldConfig
 		groupMap = oldConfig
@@ -221,19 +194,12 @@ onMounted(async () => {
 
 
 onUnmounted(() => {
-
-    isUnmounted = true
-
     window.removeEventListener(
         'coll-updated',
         handleCollUpdated
     )
 })
 
-
-onUnmounted(() => {
-	isUnmounted = true
-})
 </script>
 
 <style scoped>

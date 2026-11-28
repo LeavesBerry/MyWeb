@@ -3,9 +3,10 @@ import re
 
 from fastapi import APIRouter, Depends, File, Request, UploadFile
 from fastapi.responses import JSONResponse
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from auth import get_current_user
+from auth import get_current_user_id, get_current_user_info
 from cache import cache
 from config import CACHE_TTL_MEDIUM, MAX_UPLOADIMG_SIZE, SERVER_PATH
 from database import get_db
@@ -35,19 +36,17 @@ def user_info_cache_key(user_id: int) -> str:
 
 @router.post("/api/getUserInfo")
 @limiter.limit("1/10minutes")
-def get_user_info(
+async def get_user_info(
     request: Request,
-    user: UserBase = Depends(get_current_user("user")),
-    db: Session = Depends(get_db),
+    user: UserBase = Depends(get_current_user_info),
+    db: AsyncSession = Depends(get_db),
 ):
     cache_key = user_info_cache_key(user.user_id)
 
-    def load_user_info():
-        user_profile = (
-            db.query(UserProfile)
-            .filter(UserProfile.user_id == user.user_id)
-            .first()
-        )
+    async def load_user_info():
+        stmt = select(UserProfile).where(UserProfile.user_id == user.user_id)
+        res = await db.execute(stmt)
+        user_profile = res.scalars().first()
         if not user_profile:
             raise APIError("用户资料不存在")
 
@@ -62,22 +61,22 @@ def get_user_info(
             "xp": user_profile.level_xp % 1000,
         }
 
-    result = cache.remember(cache_key, load_user_info, CACHE_TTL_MEDIUM)
+    result = await cache.remember(cache_key, load_user_info, CACHE_TTL_MEDIUM)
     return JSONResponse(result)
 
 
 @router.post("/api/changeBio")
 @limiter.limit("1/10seconds")
-def change_bio(
+async def change_bio(
     request: Request,
     data: BioRequest,
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
 ):
     
     limit_field = "change_bio"
 
-    has_updated, record = check_user_request(db, user_id, limit_field)
+    has_updated, record = await check_user_request(db, user_id, limit_field)
 
     if has_updated:
         raise APIError("今日已更新过简介")
@@ -95,11 +94,9 @@ def change_bio(
     if len(bio) > 26:
         bio = bio[0:27]
     
-    user_profile = (
-        db.query(UserProfile)
-        .filter(UserProfile.user_id == user_id)
-        .first()
-    )
+    stmt = select(UserProfile).where(UserProfile.user_id == user_id)
+    res = await db.execute(stmt)
+    user_profile = res.scalars().first()
 
     if not user_profile:
         raise APIError("用户资料不存在")
@@ -108,7 +105,7 @@ def change_bio(
         raise APIError("今日已更新过简介")
     
     user_profile.bio = bio
-    db.commit()
+    await db.commit()
     cache.delete(user_info_cache_key(user_id))
 
     return JSONResponse({"msg": "成功修改个人简介"})
@@ -119,13 +116,13 @@ def change_bio(
 async def change_user_avatar(
     request: Request,
     file: UploadFile = File(...),
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
 ):
 
     limit_field = "change_avatar"
 
-    has_updated, daily_record = check_user_request(db, user_id, limit_field)
+    has_updated, daily_record = await check_user_request(db, user_id, limit_field)
 
     if has_updated:
         raise APIError("今日已更新过头像")
@@ -152,7 +149,7 @@ async def change_user_avatar(
     if not update_request_record(db, user_id, daily_record, limit_field):
             raise APIError("今日已更新过头像")
 
-    avatar_url, success = change_avatar(
+    avatar_url, success = await change_avatar(
         user_id=user_id,
         file_bytes=normalized_bytes,
         db=db,
@@ -167,25 +164,23 @@ async def change_user_avatar(
 
 @router.post("/api/changeName")
 @limiter.limit("1/10seconds")
-def change_name(
+async def change_name(
     request: Request,
     data: UserNameRequest,
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
 ):
     
     limit_field = "change_user_name"
 
-    has_updated, daily_record = check_user_request(db, user_id, limit_field)
+    has_updated, daily_record = await check_user_request(db, user_id, limit_field)
 
     if has_updated:
         raise APIError("今日已更新过名称")
 
-    user_base = (
-        db.query(UserBase)
-        .filter(UserBase.user_id == user_id)
-        .first()
-    )
+    stmt = select(UserBase).where(UserBase.user_id == user_id)
+    res = await db.execute(stmt)
+    user_base = res.scalars().first()
 
     name = data.user_name
 
@@ -202,32 +197,30 @@ def change_name(
         raise APIError("今日已更新过简介")
     
     user_base.user_name = name
-    db.commit()
+    await db.commit()
     cache.delete(user_info_cache_key(user_id))
 
     return JSONResponse({"msg": "成功修改个人名称"})
 
 @router.post("/api/changeEmail")
 @limiter.limit("1/10seconds")
-def change_email(
+async def change_email(
     request: Request,
     data: LoginRequest,
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db),
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db),
 ):
     
     limit_field = "change_user_email"
 
-    has_updated, daily_record = check_user_request(db, user_id, limit_field)
+    has_updated, daily_record = await check_user_request(db, user_id, limit_field)
 
     if has_updated:
         raise APIError("今日已更新过邮箱")
 
-    user_base = (
-        db.query(UserBase)
-        .filter(UserBase.user_id == user_id)
-        .first()
-    )
+    stmt = select(UserBase).where(UserBase.user_id == user_id)
+    res = await db.execute(stmt)
+    user_base = res.scalars().first()
 
     email = data.user_email
 
@@ -238,11 +231,13 @@ def change_email(
         raise APIError("邮箱格式错误")
 
     ip = request.client.host
-    lim = db.query(LimLogin).filter(LimLogin.user_ip == ip).first()
+    stmt = select(LimLogin).where(LimLogin.user_ip == ip)
+    res = await db.execute(stmt)
+    lim = res.scalars().first()
     if not lim:
         lim = LimLogin(user_ip=ip)
         db.add(lim)
-        db.commit()
+        await db.commit()
 
     now = time.time()
     if now < lim.lim_start_time + lim.lim_time:
@@ -254,18 +249,18 @@ def change_email(
             lim.lim_start_time = now
             lim.lim_time = 300
             lim.try_times = 0
-        db.commit()
+        await db.commit()
         raise APIError("密码错误")
 
     lim.try_times = 0
-    db.commit()
+    await db.commit()
 
     
     if not update_request_record(db, user_id, daily_record, limit_field):
         raise APIError("今日已更新过邮箱")
     
     user_base.user_email = email
-    db.commit()
+    await db.commit()
     cache.delete(user_info_cache_key(user_id))
 
     return JSONResponse({"msg": "成功修改个人邮箱"})

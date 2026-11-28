@@ -4,11 +4,12 @@ import time
 
 from fastapi import APIRouter, Depends, Request, Header, HTTPException
 from fastapi.responses import JSONResponse, StreamingResponse
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from limiter_config import limiter
 from collections import defaultdict
 
-from auth import get_current_user
+from auth import get_current_user_id
 from cache import cache
 from config import CACHE_TTL_MEDIUM
 from database import get_db
@@ -60,11 +61,13 @@ def coll_list_cache_key(user_id: int) -> str:
 @router.post("/api/refreshColl")
 @limiter.limit("10/10seconds")
 async def refresh_coll(request: Request, data: CollRequest,
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db)):
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db)):
 
     url_hash = hash_url(data.url)
-    coll = db.query(Coll).filter(Coll.user_id == user_id, Coll.url_hash == url_hash).first()
+    stmt = select(Coll).where(Coll.user_id == user_id, Coll.url_hash == url_hash)
+    res = await db.execute(stmt)
+    coll = res.scalars().first()
 
     if not coll:
         return
@@ -72,35 +75,37 @@ async def refresh_coll(request: Request, data: CollRequest,
         coll.title = data.title
     if not coll.type == data.type:
         coll.type = data.type
-    if not coll.desc == data.desc:
-        coll.desc = data.desc
+    if not coll.brief == data.brief:
+        coll.brief = data.brief
 
-    db.commit()
+    await db.commit()
     cache.delete(coll_list_cache_key(user_id))
 
 @router.post("/api/toggleColl")
 @limiter.limit("7/10seconds")
 async def toggle_coll(request: Request, data: CollRequest,
     client_id: str | None = Header(default=None, alias="X-Client-ID"),
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db)):
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db)):
 
     url_hash = hash_url(data.url)
-    coll = db.query(Coll).filter(Coll.user_id == user_id, Coll.url_hash == url_hash).first()
+    stmt = select(Coll).where(Coll.user_id == user_id, Coll.url_hash == url_hash)
+    res = await db.execute(stmt)
+    coll = res.scalars().first()
     title = data.title or data.url
 
     if coll:
-        db.delete(coll)
+        await db.delete(coll)
         is_collected = False
         msg = "已取消收藏"
     else:
         new_coll = Coll(user_id=user_id, title=title, url=data.url, url_hash=url_hash,
-            type=data.type or "other", desc=data.desc)
+            type=data.type or "other", brief=data.desc)
         db.add(new_coll)
         is_collected = True
         msg = "收藏成功"
 
-    db.commit()
+    await db.commit()
     cache.delete(coll_list_cache_key(user_id))
     coll_sse_manager.notify_coll_changed(user_id=user_id, source_client_id=client_id)
     return JSONResponse({"msg": msg, "is_collected": is_collected})
@@ -108,7 +113,7 @@ async def toggle_coll(request: Request, data: CollRequest,
 @router.get("/api/collSSE")
 async def coll_sse(request: Request,
     client_id: str | None = Header(default=None, alias="X-Client-ID"),
-    user_id: int = Depends(get_current_user("user_id"))):
+    user_id: int = Depends(get_current_user_id)):
     if not client_id:
         raise HTTPException(status_code=400, detail="X-Client-ID required")
     queue = coll_sse_manager.connect(user_id=user_id, client_id=client_id)
@@ -136,14 +141,16 @@ async def coll_sse(request: Request,
 @router.get("/api/getAllColl")
 @limiter.limit("10/1minute")
 async def get_all_coll(request: Request,
-    user_id: int = Depends(get_current_user("user_id")),
-    db: Session = Depends(get_db)):
+    user_id: int = Depends(get_current_user_id),
+    db: AsyncSession = Depends(get_db)):
 
     cache_key = coll_list_cache_key(user_id)
 
-    def load_coll_list():
-        colls = db.query(Coll).filter(Coll.user_id == user_id).all()
-        return [{"url": item.url, "title": item.title, "type": item.type, "desc": item.desc} for item in colls]
+    async def load_coll_list():
+        stmt = select(Coll).where(Coll.user_id == user_id)
+        res = await db.execute(stmt)
+        colls = res.scalars().all()
+        return [{"url": item.url, "title": item.title, "type": item.type, "desc": item.brief} for item in colls]
     
-    result = cache.remember(cache_key, load_coll_list, CACHE_TTL_MEDIUM)
+    result = await cache.remember(cache_key, load_coll_list, CACHE_TTL_MEDIUM)
     return JSONResponse(result)

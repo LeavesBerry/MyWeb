@@ -4,8 +4,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from PIL import Image, ImageOps, UnidentifiedImageError
-from sqlalchemy import update
-from sqlalchemy.orm import Session
+from sqlalchemy import update, select
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from cache import cache
 from config import PUBLIC_DIR
@@ -22,14 +22,14 @@ def _invalidate_user_info(user_id: int) -> None:
     cache.delete(cache.build_key("user", "info", user_id))
 
 
-def change_xp(user_id: int, change_value: int, db: Session) -> bool:
+async def change_xp(user_id: int, change_value: int, db: AsyncSession) -> bool:
     change = (
         update(UserProfile)
         .where(UserProfile.user_id == user_id)
         .values(level_xp=UserProfile.level_xp + change_value)
     )
     result = db.execute(change)
-    db.commit()
+    await db.commit()
 
     changed = result.rowcount > 0
     if changed:
@@ -99,18 +99,16 @@ def _local_avatar_path_from_url(avatar_url: str | None):
 
     return Path(PUBLIC_DIR) / "avatar" / file_name
 
-def change_avatar(user_id: int, file_bytes: bytes, db: Session) -> tuple[str, bool]:
+async def change_avatar(user_id: int, file_bytes: bytes, db: AsyncSession) -> tuple[str, bool]:
     """
     使用唯一文件名保存新头像，再更新数据库。
 
     保存失败时不会覆盖旧头像；数据库失败时会删除刚写入的新文件。
     数据库成功后再尝试清理旧头像。
     """
-    profile = (
-        db.query(UserProfile)
-        .filter(UserProfile.user_id == user_id)
-        .first()
-    )
+    stmt = select(UserProfile).where(UserProfile.user_id == user_id)
+    res = await db.execute(stmt)
+    profile = res.scalars().first()
     if not profile:
         return "", False
 
@@ -139,10 +137,10 @@ def change_avatar(user_id: int, file_bytes: bytes, db: Session) -> tuple[str, bo
         os.replace(temp_path, final_path)
 
         profile.avatar_url = avatar_url
-        db.commit()
+        await db.commit()
 
     except Exception:
-        db.rollback()
+        await db.rollback()
 
         if temp_path.exists():
             temp_path.unlink(missing_ok=True)

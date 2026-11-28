@@ -4,6 +4,7 @@ import { showTips, copyText, createQRCode, du, readLocalArray, sleep, isPortrait
 import { pageState, updatePageInfo } from "./page"
 import { cmdHandler } from "./cmd"
 import { userState } from "./user"
+import { localDB } from "./cache"
 import { ROOTPATH } from "../router"
 import router from "../router"
 import api from "./api"
@@ -189,11 +190,11 @@ export const navbarFuc = {
     },
 
 
-    clearCollLocal() {
-        localStorage.removeItem(this.collState.COLL_INFO_KEY)
-        localStorage.removeItem(this.collState.COLL_URL_KEY)
-        localStorage.removeItem('coll_info_cache')
-        localStorage.removeItem('coll_list_cache')
+    async clearCollLocal() {
+        await localDB.deleteCache(this.collState.COLL_INFO_KEY)
+        await localDB.deleteCache(this.collState.COLL_URL_KEY)
+        await localDB.deleteCache('coll_info_cache')
+        await localDB.deleteCache('coll_list_cache')
             
         pageState.isCollected = false
 
@@ -228,20 +229,20 @@ export const navbarFuc = {
                 .filter(Boolean)
 
             // 详细收藏信息
-            localStorage.setItem(
+            await localDB.setCache(
                 this.collState.COLL_INFO_KEY,
-                JSON.stringify(collInfo)
+                collInfo
             )
 
             // 单独保存 URL，用于 Navbar 快速判断
-            localStorage.setItem(
+            await localDB.setCache(
                 this.collState.COLL_URL_KEY,
-                JSON.stringify(collUrl)
+                collUrl
             )
 
             // 删除以前旧版本留下来的 key
-            localStorage.removeItem('coll_info_cache')
-            localStorage.removeItem('coll_list_cache')
+            await localDB.deleteCache('coll_info_cache')
+            await localDB.deleteCache('coll_list_cache')
 
             // 更新当前页面收藏按钮
             await navbarFuc.initColl()
@@ -281,7 +282,7 @@ export const navbarFuc = {
             return
         }
 
-        const collUrl = readLocalArray(
+        const collUrl = await readLocalArray(
             this.collState.COLL_URL_KEY
         )
 
@@ -321,8 +322,8 @@ export const navbarFuc = {
 
             pageState.isCollected = isCollected
                 
-            let collInfo = readLocalArray(this.collState.COLL_INFO_KEY)
-            let collUrl = readLocalArray(this.collState.COLL_URL_KEY)
+            let collInfo = await readLocalArray(this.collState.COLL_INFO_KEY)
+            let collUrl = await readLocalArray(this.collState.COLL_URL_KEY)
                 
 
             // ---------------------------
@@ -357,8 +358,8 @@ export const navbarFuc = {
                 collInfo = collInfo.filter(item => item.url !== pageState.currentUrl)            
             }
 
-            localStorage.setItem(this.collState.COLL_URL_KEY, JSON.stringify(collUrl))
-            localStorage.setItem(this.collState.COLL_INFO_KEY, JSON.stringify(collInfo))
+            await localDB.setCache(this.collState.COLL_URL_KEY, collUrl)
+            await localDB.setCache(this.collState.COLL_INFO_KEY, collInfo)
 
             window.dispatchEvent(new CustomEvent('coll-updated', {
                         detail: collInfo
@@ -451,8 +452,8 @@ export const navbarFuc = {
     // ------------------------------
     // 主题切换
     // ------------------------------
-    initTheme () {
-        const saveTheme = localStorage.getItem('theme')
+    async initTheme () {
+        const saveTheme = await localDB.setCache('theme')
         switch (saveTheme) {
             case 'light':
                 pageState.themeMode = 'light';
@@ -469,19 +470,19 @@ export const navbarFuc = {
         }
     },
 
-    toggleTheme () {
+    async toggleTheme () {
         pageState.themeMode = pageState.themeMode == 'light' ? 'dark' : 'light';
         const html = document.documentElement
         switch (pageState.themeMode) {
             case 'light':
                 html.classList.remove('dark')
                 html.classList.add('light')
-                localStorage.setItem('theme', 'light')
+                await localDB.setCache('theme', 'light')
                 return;
             case 'dark':
                 html.classList.remove('light')
                 html.classList.add('dark')
-                localStorage.setItem('theme', 'dark')
+                await localDB.setCache('theme', 'dark')
                 return;
         }
     }

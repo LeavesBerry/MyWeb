@@ -1,4 +1,5 @@
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 from datetime import date
 import time
 from typing import Optional
@@ -14,10 +15,12 @@ request_limit_column = {
                         "send_email": {"type": "tick", "time": 30}
                         }
 
-def check_user_request(db: Session, user_id: int, limit_field: str):
-    record = db.query(UserRequestLimit).filter(UserRequestLimit.user_id == user_id,
-                                                   UserRequestLimit.request_field == limit_field
-                                                   ).with_for_update().first()
+async def check_user_request(db: AsyncSession, user_id: int, limit_field: str):
+    stmt = select(UserRequestLimit).where(UserRequestLimit.user_id == user_id,
+        UserRequestLimit.request_field == limit_field
+    ).with_for_update()
+    res = await db.execute(stmt)
+    record = res.scalars().first()
     if record:
         if request_limit_column[limit_field]["type"] == "date":
             today = date.today()
@@ -39,7 +42,7 @@ def check_user_request(db: Session, user_id: int, limit_field: str):
                 
     
 
-def update_request_record(db: Session, user_id: str, record: Optional[UserRequestLimit], 
+def update_request_record(db: AsyncSession, user_id: str, record: Optional[UserRequestLimit], 
                        limit_field: str) -> bool:
     today = date.today()
     now = int(time.time())

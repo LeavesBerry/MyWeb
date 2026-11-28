@@ -75,4 +75,7 @@ class TextResRequest(BaseModel):
 class VisitListRequest(BaseModel):
     visit_list: list[dict]
 
-
+class EssayRequest(BaseModel):
+    essay_type: str
+    essay_tag: Optional[str] = 'all'
+    essay_lot: Optional[int] = 0

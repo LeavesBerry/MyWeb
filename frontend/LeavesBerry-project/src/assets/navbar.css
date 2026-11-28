@@ -134,7 +134,7 @@
 
 #command-menu {
     position: fixed;
-    top: 36.6px;
+    top: var(--navbar-height);
     right: 0;
     z-index: 999;
     width: 70vw;

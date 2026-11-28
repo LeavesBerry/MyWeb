@@ -1,5 +1,6 @@
 import logging
 import os
+import asyncio
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -18,9 +19,10 @@ from routers import (
     coll_routes,
     feedback_routes,
     history_routes,
-    text_routes,
     user_routes,
     email_routes,
+    essay_routes,
+    resourse_routes,
 )
 
 logging.basicConfig(level=logging.INFO)
@@ -36,6 +38,12 @@ async def lifespan(app: FastAPI):
     yield
     cache.close()
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+    yield
+    await engine.dispose()
 
 app = FastAPI(lifespan=lifespan)
 init_limiter(app)
@@ -58,11 +66,11 @@ app.include_router(user_routes.router)
 app.include_router(coll_routes.router)
 app.include_router(anno_routes.router)
 app.include_router(feedback_routes.router)
-app.include_router(text_routes.router)
+app.include_router(resourse_routes.router)
 app.include_router(history_routes.router)
 app.include_router(email_routes.router)
+app.include_router(essay_routes.router)
 
-Base.metadata.create_all(bind=engine)
 
 if __name__ == "__main__":
     uvicorn.run(

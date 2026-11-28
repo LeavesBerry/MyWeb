@@ -19,14 +19,12 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-
-let isUnmounted = false
+import { localDB } from '../utils'
 
 const sponsorList = ref([])
 const sponsorColorMap = ref({})
 
 function applySponsorList(data) {
-    if (isUnmounted) return
 
 	const map = Object.prototype.toString.call(data) === '[object Object]' ? data : {}
 
@@ -41,40 +39,39 @@ function applySponsorList(data) {
 }
 
 async function getSponsor() {
-    const sponsorCache = sessionStorage.getItem('sponsor_cache')
-
-    if (sponsorCache && sponsorCache.length !== 0) {
+    async function backFetch() {
         try {
-            applySponsorList(JSON.parse(sponsorCache))
-            return
+            const res = await fetch('/text/sponsor_list.json')
+            const data = await res.json()
+            applySponsorList(data)
+            await localDB.setCache("sponsor_cache", data)
         } catch {
-            sessionStorage.removeItem('sponsor_cache')
-        }
-        
+            const res = await apiRequest.getTextResourse("sponsorList")
+
+            if (!disposeReturn(res)) {
+                applySponsorList(res)
+                await localDB.setCache("sponsor_cache", JSON.stringify(res))
+            }
+        }    
     }
+    const raw = await localDB.getCache('sponsor_cache', true)
 
-    try {
-        const res = await fetch('/text/sponsor_list.json')
-        const data = await res.json()
-        applySponsorList(data)
-        sessionStorage.setItem("sponsor_cache", JSON.stringify(data))
-    } catch {
-		const res = await apiRequest.getTextResourse("sponsorList")
-		if (isUnmounted) return
-
-		if (!disposeReturn(res)) {
-			applySponsorList(res)
-			sessionStorage.setItem("sponsor_cache", JSON.stringify(res))
-		}
-	}
+    if (raw && raw.length !== 0) {
+        try {
+            applySponsorList(raw)
+        } catch {
+            await backFetch()
+            await localDB.deleteCache('sponsor_cache')
+        }
+    }
+    else {
+        await backFetch()
+        if (raw) await localDB.deleteCache('sponsor_cache')
+    }
 }
 
 onMounted(async() => {
     await getSponsor()
-})
-
-onUnmounted(() => {
-    isUnmounted = true
 })
 </script>
 

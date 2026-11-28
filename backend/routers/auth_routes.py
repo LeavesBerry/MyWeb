@@ -5,8 +5,10 @@ from typing import Optional
 from fastapi import APIRouter, Depends, Request, Response, Cookie, HTTPException, status
 from fastapi.responses import JSONResponse
 from jose import JWTError, jwt
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
-from sqlalchemy.orm import Session
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.ext.asyncio import AsyncSession
 from limiter_config import limiter
 
 from config import REFRESH_TOKEN_EXPIRE_DAYS, SECRET_KEY, ALGORITHM
@@ -29,24 +31,27 @@ router = APIRouter()
 
 @router.post("/api/sendCode")
 @limiter.limit("1/5minutes")
-async def send_code(request: Request, data: SendCodeRequest, db: Session = Depends(get_db)):
+async def send_code(request: Request, data: SendCodeRequest, db: AsyncSession = Depends(get_db)):
     await check_code_rate(data.user_email, db)
-    clean_expired_codes(db)
+    await clean_expired_codes(db)
 
-    old_code = db.query(Code).filter(Code.user_email == data.user_email).first()
+    stmt = select(Code).where(Code.user_email == data.user_email)
+    res = await db.execute(stmt)
+    old_code = res.scalars().first()
+
     if old_code:
         db.delete(old_code)
-        db.commit()
+        await db.commit()
 
     while True:
         code = str(random.randint(100000, 999999))
         try:
             new_code = Code(user_email=data.user_email, code=code, create_time=int(time.time()))
             db.add(new_code)
-            db.commit()
+            await db.commit()
             break
         except IntegrityError:
-            db.rollback()
+            await db.rollback()
             continue
 
     res, det = send_email(
@@ -62,19 +67,22 @@ async def send_code(request: Request, data: SendCodeRequest, db: Session = Depen
 
 @router.post("/api/register")
 @limiter.limit("3/5minutes")
-async def register(request: Request, data: RegisterRequest, db: Session = Depends(get_db)):
-    clean_expired_codes(db)
+async def register(request: Request, data: RegisterRequest, db: AsyncSession = Depends(get_db)):
+    await clean_expired_codes(db)
 
-    code_record = db.query(Code).filter(Code.user_email == data.user_email).first()
+    stmt = select(Code).where(Code.user_email == data.user_email)
+    res = await db.execute(stmt)
+    code_record = res.scalars().first()
     if not code_record or code_record.code != data.code:
         raise APIError("验证码错误")
     if time.time() - code_record.create_time > 300:
-        print(time.time(), code_record.create_time)
         db.delete(code_record)
-        db.commit()
+        await db.commit()
         raise APIError("验证码已过期")
 
-    exist = db.query(UserBase.user_email).filter(UserBase.user_email == data.user_email).first()
+    stmt = select(UserBase.user_email).where(UserBase.user_email == data.user_email)
+    res = await db.execute(stmt)
+    exist = res.first()
     if exist:
         raise APIError("用户已存在")
 
@@ -85,13 +93,13 @@ async def register(request: Request, data: RegisterRequest, db: Session = Depend
        
     )
     db.add(user)
-    db.flush()
+    await db.flush()
 
     user_profile = UserProfile(user_id=user.user_id, level_xp=1050, black_list = [],
                                avatar_url=f'/static/avatar/default_avatar_{random.randint(1,2)}.jpg')
     db.add(user_profile)
     db.delete(code_record)
-    db.commit()
+    await db.commit()
 
     return JSONResponse({"msg": "注册成功", "xp_change": 50})
 
@@ -101,40 +109,50 @@ async def register(request: Request, data: RegisterRequest, db: Session = Depend
 async def login(
     request: Request,
     data: LoginRequest,
-    db: Session = Depends(get_db),
+    db: AsyncSession = Depends(get_db),
 ):
-    user = db.query(UserBase).filter(UserBase.user_email == data.user_email).first()
+    stmt = select(UserBase).where(UserBase.user_email == data.user_email)
+    res = await db.execute(stmt)
+    user = res.scalars().first()
     if not user:
         raise APIError("用户不存在")
 
+    user_id = user.user_id
+    user_name = user.user_name
+    user_pw_hash = user.password_hash
+
     ip = request.client.host
-    lim = db.query(LimLogin).filter(LimLogin.user_ip == ip).first()
+    stmt = select(LimLogin).where(LimLogin.user_ip == ip)
+    res = await db.execute(stmt)
+    lim = res.scalars().first()
     if not lim:
         lim = LimLogin(user_ip=ip)
         db.add(lim)
-        db.commit()
+        await db.commit()
+        # 新增之后刷新，拿到初始化字段
+        await db.refresh(lim)
 
     now = time.time()
     if now < lim.lim_start_time + lim.lim_time:
         raise APIError("登录过于频繁，请稍后再试")
 
-    if not verify_password(data.password, user.password_hash):
+    if not verify_password(data.password, user_pw_hash):
         lim.try_times += 1
         if lim.try_times >= 5:
             lim.lim_start_time = now
             lim.lim_time = 300
             lim.try_times = 0
-        db.commit()
+        await db.commit()
         raise APIError("密码错误")
 
     lim.try_times = 0
-    db.commit()
+    await db.commit()
 
-    access_token = create_access_token({"sub": str(user.user_id)})
-    refresh_token = create_refresh_token({"sub": str(user.user_id)})
+    access_token = create_access_token({"sub": str(user_id)})
+    refresh_token = create_refresh_token({"sub": str(user_id)})
 
     response = JSONResponse(
-        {"msg": f"欢迎回来，{user.user_name}", "access_token": access_token}
+        {"msg": f"欢迎回来，{user_name}", "access_token": access_token}
     )
     response.set_cookie(
         key="refresh_cookie",
@@ -145,14 +163,16 @@ async def login(
         samesite="lax",
         path="/",
     )
+
     return response
+
 
 
 @router.post("/api/refreshToken")
 @limiter.limit("2/10minutes")
 async def refresh_token(request: Request, 
     refresh_cookie: Optional[str] = Cookie(default=None),
-    db: Session = Depends(get_db),
+    db: AsyncSession = Depends(get_db),
 ):
     credentials_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -172,7 +192,9 @@ async def refresh_token(request: Request,
         if not user_id:
             raise credentials_exception
 
-        user = db.query(UserBase).filter(UserBase.user_id == int(user_id)).first()
+        stmt = select(UserBase).where(UserBase.user_id == int(user_id))
+        res = await db.execute(stmt)
+        user = res.scalars().first()
         if not user:
             raise credentials_exception
 

@@ -24,13 +24,13 @@ import ExTextarea from '../components/ExTextarea.vue';
 import { ref, onMounted, onUnmounted } from 'vue';
 import {
 	currentSidebarConfig, classifyGroup,
-	apiRequest, disposeReturn
+	apiRequest, disposeReturn,
+	localDB
 } from '../utils/index';
 
 let navList = []
 let currentContent = ref([])
 let groupMap = new Map()
-let isUnmounted = false
 
 const cmdTypeList = [
 	{ index: 0, typeKey: "all", label: "所有", id: "all" },
@@ -42,7 +42,6 @@ const cmdTypeList = [
 ]
 
 function applyCmdList(data) {
-	if (isUnmounted) return
 
 	const list = Array.isArray(data) ? data : []
 	navList = list
@@ -62,35 +61,36 @@ function applyCmdList(data) {
 	
 }
 
-async function getCmdInfoList() {
-	const cmdInfoCache = sessionStorage.getItem("cmd_info_cache")
-
-	if (cmdInfoCache && cmdInfoCache.length !== 0) {
+async function getAllCmdInfo() {
+	async function backFetch() {
 		try {
-			applyCmdList(JSON.parse(cmdInfoCache))
-			return
+			const res = await fetch('/text/cmd_column.json')
+			const data = await res.json()
+			applyCmdList(data)		
+			localDB.setCache("cmd_info_cache", data)
+		} catch {
+			const res = await apiRequest.getTextResourse("cmdInfoList")
+
+			if (!disposeReturn(res)) {
+				applyCmdList(res)
+				localDB.setCache("cmd_info_cache", res)
+			}
+		}
+	}
+	const raw = await localDB.getCache("cmd_info_cache", true)
+
+	if (raw) {
+		try {
+			applyCmdList(raw)
 		}
 		catch {
-			sessionStoragee.removeItem("cmd_info_cache")
+			await backFetch()
+			await localDB.deleteCache("cmd_info_cache")
 		}
 	}
-
-	try {
-		const res = await fetch('/text/cmd_column.json')
-		const data = await res.json()
-		applyCmdList(data)		
-		sessionStorage.setItem("cmd_info_cache", JSON.stringify(data))
-	} catch {
-		const res = await apiRequest.getTextResourse("cmdInfoList")
-		if (isUnmounted) return
-
-		if (!disposeReturn(res)) {
-			applyCmdList(res)
-			sessionStorage.setItem("cmd_info_cache", JSON.stringify(res))
-		}
-	}
-
-	
+	else {
+		await backFetch()
+	}	
 }
 
 function switchDirConfig(sn, type) {
@@ -106,11 +106,7 @@ function switchDirConfig(sn, type) {
 
 onMounted(async () => {
 	currentSidebarConfig.value = 0
-	await getCmdInfoList()
-})
-
-onUnmounted(() => {
-	isUnmounted = true
+	await getAllCmdInfo()
 })
 </script>
 

@@ -1,47 +1,42 @@
 import { watch } from "vue"
+import { localDB } from "./cache"
 
 const timers = {}
 
-function getStorage(type = "local") {
-    return type === "session" ? sessionStorage : localStorage
+async function save(key, value, ttl = 0) {
+    await localDB.setCache(key, value, ttl)
 }
 
-function save(storage, key, value) {
-    storage.setItem(key, JSON.stringify(value))
-}
-
-function saveDelay(storage, key, value, delay) {
+async function saveDelay(key, value, delay, ttl = 0) {
     clearTimeout(timers[key])
-    timers[key] = setTimeout(() => {
-        save(storage, key, value)
+    timers[key] = setTimeout(async () => {
+        await save(key, value, ttl)
         delete timers[key]
     }, delay)
 }
 
-export function restorePersist(state, config) {
+export async function restorePersist(state, config) {
     for (const [field, option] of Object.entries(config)) {
-        const storage = getStorage(option.storage)
         const key = option.key ?? field
-        const rawValue = storage.getItem(key)
+        const rawValue = await localDB.getCache(key)
         if (rawValue === null) continue
         try {
-            state[field] = JSON.parse(rawValue)
+            state[field] = rawValue
         } catch (error) {
             console.warn(`[persist] 恢复字段 "${field}" 失败`, error)
-            storage.removeItem(key)
+            await localDB.deleteCache(key)
         }
     }
 }
 
-export function setupPersist(state, config) {
+export async function setupPersist(state, config) {
     for (const [field, option] of Object.entries(config)) {
         if (option.type === "rare") continue
-        const storage = getStorage(option.storage)
         const key = option.key ?? field
         if (option.type === "frequent") {
             watch(
                 () => state[field],
-                value => save(storage, key, value),
+                async value => await save(key, value, option.ttl),
                 { deep: option.deep ?? false }
             )
             continue
@@ -49,11 +44,11 @@ export function setupPersist(state, config) {
         if (option.type === "burst") {
             watch(
                 () => state[field],
-                value => saveDelay(
-                    storage,
+                async value => await saveDelay(
                     key,
                     value,
-                    option.delay ?? 1000
+                    option.delay ?? 1000,
+                    option.ttl
                 ),
                 { deep: option.deep ?? false }
             )
@@ -61,7 +56,7 @@ export function setupPersist(state, config) {
     }
 }
 
-export function updatePersistFields(state, values, config) {
+export async function updatePersistFields(state, values, config) {
     const result = {
         updated: [],
         skipped: []
@@ -79,8 +74,7 @@ export function updatePersistFields(state, values, config) {
             continue
         }
         try {
-            const storage = getStorage(option.storage)
-            save(storage, option.key ?? field, value)
+            await save(option.key ?? field, value, option.ttl)
             result.updated.push(field)
         } catch (error) {
             console.error(`[persist] 保存字段 "${field}" 失败`, error)
@@ -90,14 +84,13 @@ export function updatePersistFields(state, values, config) {
     return result
 }
 
-export function removePersistFields(fields, config) {
+export async function removePersistFields(fields, config) {
     const fieldList = Array.isArray(fields) ? fields : [fields]
     for (const field of fieldList) {
         const option = config[field]
         if (!option) continue
         const key = option.key ?? field
-        const storage = getStorage(option.storage)
-        storage.removeItem(key)
+        await localDB.deleteCache(key)
         clearTimeout(timers[key])
         delete timers[key]
     }
@@ -106,39 +99,39 @@ export function removePersistFields(fields, config) {
 export const persistConfig = {
     isLogined: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     userName: {
-        type: "rare",
-        storage: "local"
+        type: "rare", 
+        ttl: 10 * 60 * 1000,
     },
     userId: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     userEmail: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     bio: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     userAccessToken: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     avatarUrl: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     level: {
         type: "rare",
-        storage: "local"
+        ttl: 10 * 60 * 1000,
     },
     xp: {
         type: "burst",
-        storage: "local",
-        delay: 500
+        delay: 500,
+        ttl: 10 * 60 * 1000,
     }
 }

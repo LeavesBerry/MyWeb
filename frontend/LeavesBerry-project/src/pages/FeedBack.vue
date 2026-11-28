@@ -17,7 +17,7 @@
 </template>
 
 <script setup>
-import { apiRequest, userState, disposeReturn, showTips } from '../utils/index.js';
+import { apiRequest, userState, disposeReturn, showTips, localDB } from '../utils/index.js';
 import { ref, onMounted, onUnmounted } from 'vue';
 
 let isUnmounted = false;
@@ -37,18 +37,17 @@ function outputSubmitRes(res) {
     placeholder.value = res
 }
 
-function checkSubmitCondition() {
+async function checkSubmitCondition() {
     if (!userState.isLogined) {
         outputSubmitRes("需登录才能提交反馈")
         return false
     }
 
-    let lastSubmitTime = localStorage.getItem("last_submit_feedback_time")
+    let lastSubmitTime = await localDB.getCache("last_submit_feedback_time")
     if (!lastSubmitTime) return true
 
-    lastSubmitTime = Number(lastSubmitTime)
     if (!Number.isFinite(lastSubmitTime)) {
-        localStorage.setItem("last_submit_feedback_time", String(Date.now()))
+        await localDB.setCache("last_submit_feedback_time", Date.now())
         outputSubmitRes("参数错误,冷却时间已重置")
         return false
     }
@@ -62,12 +61,12 @@ function checkSubmitCondition() {
     return true
 }
 
-function refreshSubmitCondition() {
-    couldSubmit.value = checkSubmitCondition()
+async function refreshSubmitCondition() {
+    couldSubmit.value = await checkSubmitCondition()
 }
 
 async function submitFeedback() {
-    if (!checkSubmitCondition()) {
+    if (!await checkSubmitCondition()) {
         couldSubmit.value = false
         return
     }
@@ -85,12 +84,12 @@ async function submitFeedback() {
         outputSubmitRes("下次提交有24小时冷却")
         feedback.value = ""
         couldSubmit.value = false
-        localStorage.setItem("last_submit_feedback_time", String(Date.now()))
+        await localDB.setCache("last_submit_feedback_time", Date.now())
     }
 }
 
-onMounted(() => {
-    couldSubmit.value = checkSubmitCondition()
+onMounted(async() => {
+    couldSubmit.value = await checkSubmitCondition()
 })
 
 onUnmounted(() => {
@@ -105,7 +104,6 @@ onUnmounted(() => {
     height: fit-content;
     padding: 20px 5px;
     border: 3px solid var(--secondary-color);
-    border-bottom: none;
     border-radius: 27.4px 27.4px 0 0;
     field-sizing: content;
     min-height: 45.7px;
@@ -117,7 +115,6 @@ onUnmounted(() => {
     color: var(--secondary-color);
     font-size: 20px;
     font-weight: 400;
-    
     text-align: top;
     word-break: break-all;
     word-wrap: break-word;

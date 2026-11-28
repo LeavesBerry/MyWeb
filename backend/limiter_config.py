@@ -2,7 +2,7 @@ from slowapi import Limiter, _rate_limit_exceeded_handler
 from slowapi.util import get_remote_address
 from slowapi.errors import RateLimitExceeded
 from fastapi import Depends
-from auth import get_current_user
+from auth import get_current_user_id
 
 # 1. 连接Redis
 redis_url = "redis://127.0.0.1:6379/0"

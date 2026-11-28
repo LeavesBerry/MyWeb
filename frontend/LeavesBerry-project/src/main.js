@@ -48,7 +48,10 @@ api.interceptors.response.use(
             error.response.status !== 401 ||
             originalRequest._retry
         ) {
-            return Promise.reject(error);
+            return Promise.resolve({
+                data: null,
+                status: 401
+            });
         }
 
         if (isRefreshing) {
@@ -72,7 +75,7 @@ api.interceptors.response.use(
             const newAccessToken =
                 result.data.access_token;
 
-            updatePersistFields(
+            await updatePersistFields(
                 userState,
                 {
                     userAccessToken: newAccessToken
@@ -96,7 +99,7 @@ api.interceptors.response.use(
         } catch (refreshError) {
             loginModule.openLoginWindow();
 
-            updatePersistFields(
+            await updatePersistFields(
                 userState,
                 {
                     userAccessToken: null,

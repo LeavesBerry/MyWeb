@@ -21,6 +21,7 @@
     width: 70vw;
     background-color: var(--primary-color);
     box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
+    border: 0.5px solid #b09b5d;
     position: relative;
     margin-top: 27.4px;
     display: flex;
@@ -43,7 +44,6 @@
     font-size: 27.4px;
     color: var(--secondary-color);
     font-weight: 800;
-    
     position: relative;
     top: 15%;
     left: 7%;

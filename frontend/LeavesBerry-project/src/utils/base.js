@@ -2,6 +2,7 @@ import { reactive, ref } from "vue";
 import { pageState } from "./page";
 import { navbarFuc } from "./navbar";
 import { menuFuc } from "./menu";
+import { localDB } from "./cache";
 import * as QRCode from "qrcode"
 
 
@@ -74,7 +75,7 @@ export async function createQRCode(url) {
     if (!url.trim()) {
         showTips("创建失败,由于URL值为空")
     }
-    const base64Img = await QRCode.toDataURL(url.trim(), {
+    const base64Img = QRCode.toDataURL(url.trim(), {
         width: 220,
         height: 220,
         color: {
@@ -98,11 +99,9 @@ export function debounce(fn, delay = 100) {
     }
 }
 
-export function readLocalArray(key) {
+export async function readLocalArray(key) {
     try {
-        const value = JSON.parse(
-            localStorage.getItem(key) || '[]'
-        )
+        const value = await localDB.getCache(key) || '[]'
 
         return Array.isArray(value)
             ? value

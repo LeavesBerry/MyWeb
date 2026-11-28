@@ -8,6 +8,7 @@ import router from "../router";
 import MarkdownIt from 'markdown-it'
 import markdownItAttrs from 'markdown-it-attrs'
 import DOMPurify from 'dompurify'
+import { localDB } from "./cache";
 
 
 const fieldTypeConfig = {
@@ -70,7 +71,7 @@ export const configModule = reactive({
         })
         navbarFuc.initColl();
         if (this.contentId !== id) {
-            let contentCache = sessionStorage.getItem(`${field}_content_cache_${id}`)
+            let contentCache = await localDB.getCache(`${field}_content_cache_${id}`)
             if (!contentCache) {
                 const res = await api.post(`/api/get${field}Content`, { id: id });
                 this.contentHtml = disposeMarkDown(res.data.main_md);
@@ -80,16 +81,16 @@ export const configModule = reactive({
                 pageState.currentDesc = this.contentDesc = res.data.desc;
                 pageState.currentType = this.contentType = fieldTypeConfig[field] ?? "other";        
                 
-                sessionStorage.setItem(`${field}_content_cache_${id}`, 
-                    JSON.stringify({
+                await localDB.setCache(`${field}_content_cache_${id}`, 
+                    {
                         contentMd: res.data.main_md,
                         contentTitle: this.contentTitle,
                         contentDesc: res.data.desc,
                         currentType: fieldTypeConfig[field] ?? "other"
-                    }))
+                    })
             }
             else {
-                contentCache = JSON.parse(contentCache)
+                contentCache = contentCache
                 this.contentHtml = disposeMarkDown(contentCache.contentMd);
                 this.contentId = id;
                 this.contentTitle = contentCache.contentTitle;

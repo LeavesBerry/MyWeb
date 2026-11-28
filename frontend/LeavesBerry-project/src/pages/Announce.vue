@@ -30,7 +30,8 @@
 <script setup>
 import api from "../utils/api"
 import {
-	classifyGroup, currentSidebarConfig, configModule, du, useHashDetail
+	classifyGroup, currentSidebarConfig, configModule, useHashDetail,
+	localDB
 } from "../utils/index";
 import { ref, onMounted, onUnmounted } from "vue"
 import Sidebar from "../components/Sidebar.vue";
@@ -42,8 +43,6 @@ let navList = []
 let groupMap = new Map()
 const currentConfig = ref([])
 
-let isUnmounted = false
-
 const annoTypeList = [
 	{ index: 0, typeKey: "all", label: "所有", id: "all" },
 	{ index: 1, typeKey: "convention", label: "公约", id: "convention" },
@@ -53,7 +52,6 @@ const annoTypeList = [
 ]
 
 function applyAnnoList(data) {
-	if (isUnmounted) return
 
 	const list = Array.isArray(data) ? data : []
 	navList = list
@@ -76,11 +74,25 @@ function applyAnnoList(data) {
 }
 
 async function getAllAnnoInfo() {
-	if (isUnmounted) return
+	async function backFetch() {
+		const res = await api.get('/api/getAllAnnoInfo')
 
-	const res = await api.get('/api/getAllAnnoInfo')	
-
-	applyAnnoList(res.data)
+		applyAnnoList(res.data)
+		await localDB.setCache('anno_info_cache', res.data)
+	}
+	const raw = await localDB.getCache('anno_info_cache', true)
+	if (raw) {
+        try {
+            applyAnnoList(raw)
+        } catch {
+            await backFetch()
+			await localDB.deleteCache('anno_info_cache')
+        }
+	}
+	else {
+		await backFetch()
+	}
+	
 }
 
 function switchDirConfig(sn, type) {
@@ -99,9 +111,6 @@ onMounted(async () => {
 	await getAllAnnoInfo()
 })
 
-onUnmounted(() => {
-	isUnmounted = true
-})
 </script>
 
 <style scoped>

@@ -8,7 +8,8 @@
 			</div>
 			<div class="home-divider" id="home-d1"></div>
 			<div id="home-link-box">
-				<div class="home-link none-select" v-for="item in linkList" :key="item.index">
+				<div class="home-link none-select" v-for="item in linkList" :key="item.index"
+				@click="goPage(item.page)">
 					<span class="home-link-label">•{{ item.label }}•</span>
 					<img class="home-link-icon" :src="`/icon/${item.typeKey}.png`">
 				</div>
@@ -21,15 +22,18 @@
 
 <script setup>
 import Logo from '../components/Logo.vue';
+import { useGoPage } from '../utils/index.js';
+
+const { goPage, backPage, goPageByName } = useGoPage()
 
 const logoSize = '20vh'
 
 const linkList = [
-	{ index: 0, typeKey: "mcMod", label: "模 组" },
-	{ index: 1, typeKey: "music", label: "音 乐" },
-	{ index: 2, typeKey: "essay", label: "文 章" },
-	{ index: 3, typeKey: "note" , label: "随 笔" },
-	{ index: 4, typeKey: "drawLot", label: "占 卜"} 
+	{ index: 0, typeKey: "mcMod", label: "模 组", page: "McMod" },
+	{ index: 1, typeKey: "music", label: "音 乐", page: "Music" },
+	{ index: 2, typeKey: "essay", label: "文 章", page: "Article" },
+	{ index: 3, typeKey: "note" , label: "随 笔", page: "Pass" },
+	{ index: 4, typeKey: "drawLot", label: "占 卜", page: "DrawLots" } 
 ]
 </script>
 

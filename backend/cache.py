@@ -1,4 +1,5 @@
 import json
+import inspect
 import logging
 from typing import Any, Callable, TypeVar
 
@@ -101,15 +102,22 @@ class RedisCache:
             logger.warning("按模式删除 Redis 缓存失败 pattern=%s: %s", pattern, exc)
             return deleted
 
-    def remember(self, key: str, loader: Callable[[], T], ttl: int) -> T:
+    async def remember(self, key: str, loader: Callable[[], T], ttl: int) -> T:
         """Cache-Aside：缓存命中直接返回，未命中时加载并回填。"""
         sentinel = object()
         cached = self.get(key, sentinel)
         if cached is not sentinel:
             return cached
-        value = loader()
-        self.set(key, value, ttl)
-        return value
+        if inspect.iscoroutinefunction(loader):
+            value = await loader()
+            self.set(key, value, ttl)
+            return value
+        else:
+            value = loader()
+            self.set(key, value, ttl)
+            return value
+
+        
 
     def close(self) -> None:
         if self._client is None:

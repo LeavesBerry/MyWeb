@@ -83,11 +83,11 @@ export const pageMetaConfig = {
     }
 }
 
-export function initPage() {
+export async function initPage() {
     routeListener()
     startTimer()
     updateAspectRatio()
-    navbarFuc.initTheme()
+    await navbarFuc.initTheme()
 }
 
 export function updatePageInfo(pageName, fullPath) {
