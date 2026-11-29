@@ -71,6 +71,7 @@ export const userModule = reactive({
         await restorePersist(userState, persistConfig)
         await setupPersist(userState, persistConfig)
         const token = this.getToken()
+		console.log(token)
         if (!token) {
             loginModule.openLoginWindow()
             return

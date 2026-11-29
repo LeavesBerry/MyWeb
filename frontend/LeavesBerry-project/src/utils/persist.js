@@ -99,39 +99,39 @@ export async function removePersistFields(fields, config) {
 export const persistConfig = {
     isLogined: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     userName: {
         type: "rare", 
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     userId: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     userEmail: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     bio: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     userAccessToken: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     avatarUrl: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     level: {
         type: "rare",
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     },
     xp: {
         type: "burst",
         delay: 500,
-        ttl: 60 * 60 * 1000 * 24,
+        ttl: 0,
     }
 }

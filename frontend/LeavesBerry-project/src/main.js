@@ -60,7 +60,7 @@ api.interceptors.response.use(
       const result = await refreshApi.post("/api/refreshToken", {}, {
         _retry: true
       })
-
+      console.log(result)
       const newAccessToken = result.data.access_token
       await updatePersistFields(userState, {
         userAccessToken: newAccessToken,
