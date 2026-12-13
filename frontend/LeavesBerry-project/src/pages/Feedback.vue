@@ -1,0 +1,158 @@
+<template>
+    <div class="page" id="feedback-page">
+        <div class="slide-page">
+            <div class="content-container">
+                <div id="title-input-devider"></div>
+                <textarea id="feedback-input" wrap="soft" :placeholder="placeholder" v-model="feedback"
+                    :disabled="!couldSubmit">
+                </textarea>
+                <button id="submit-button" @click="couldSubmit ? submitFeedback() : refreshSubmitCondition()">
+                    {{ couldSubmit ? "提交反馈" : "刷新冷却" }}</button>
+                <div id="tip-box">
+                    <p v-for="(item, index) in tipList" :key="`${index}-${item}`">•{{ item }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>
+
+<script setup>
+import { apiRequest, userState, disposeReturn, showTips, localDB } from '../utils/index.js';
+import { ref, onMounted, onUnmounted } from 'vue';
+
+let isUnmounted = false;
+const feedback = ref("")
+const placeholder = ref("将你的想法或建议写在这里")
+const couldSubmit = ref(false)
+const FEEDBACK_COLDDOWN_TIME = 24
+const tipList = [`${FEEDBACK_COLDDOWN_TIME}小时内只能提交一次反馈`, "请使用中文撰写反馈", "请不要提交垃圾言论",
+    "请不要提交空泛,废话式的反馈", "请不要提交不切实际的建议或想法",
+    "无法保证你的建议或想法一定被完整采纳", "请不要提交要求过分地遵从你的个人喜好的反馈",
+    "以上提示均是为了确保本人将精力花在有价值的反馈上以及避免不必要的争端"
+]
+
+function outputSubmitRes(res) {
+    if (isUnmounted) return
+    showTips(res)
+    placeholder.value = res
+}
+
+async function checkSubmitCondition() {
+    if (!userState.isLogined) {
+        outputSubmitRes("需登录才能提交反馈")
+        return false
+    }
+
+    let lastSubmitTime = await localDB.getCache("last_submit_feedback_time")
+    if (!lastSubmitTime) return true
+
+    if (!Number.isFinite(lastSubmitTime)) {
+        await localDB.setCache("last_submit_feedback_time", Date.now())
+        outputSubmitRes("参数错误,冷却时间已重置")
+        return false
+    }
+
+    const waitTime = FEEDBACK_COLDDOWN_TIME * 3600000 - Date.now() + lastSubmitTime
+    if (waitTime > 0) {
+        outputSubmitRes(`反馈冷却时间还有${(waitTime / 3600000).toFixed(1)}小时`)
+        return false
+    }
+
+    return true
+}
+
+async function refreshSubmitCondition() {
+    couldSubmit.value = await checkSubmitCondition()
+}
+
+async function submitFeedback() {
+    if (!await checkSubmitCondition()) {
+        couldSubmit.value = false
+        return
+    }
+
+    const content = feedback.value.trim()
+    if (content.length == 0) {
+        outputSubmitRes("请输入文字awa")
+        return
+    }
+
+    const res = await apiRequest.submitFeedback(userState.userEmail, content)
+    if (isUnmounted) return
+
+    if (!disposeReturn(res)) {
+        outputSubmitRes("下次提交有24小时冷却")
+        feedback.value = ""
+        couldSubmit.value = false
+        await localDB.setCache("last_submit_feedback_time", Date.now())
+    }
+}
+
+onMounted(async() => {
+    couldSubmit.value = await checkSubmitCondition()
+})
+
+onUnmounted(() => {
+    isUnmounted = true
+})
+</script>
+
+<style scoped>
+#feedback-input {
+    margin-top: 20px;
+    width: 90vw;
+    height: fit-content;
+    padding: 20px 5px;
+    border: 3px solid var(--secondary-color);
+    border-radius: 27.4px 27.4px 0 0;
+    field-sizing: content;
+    min-height: 45.7px;
+    max-height: 1371px;
+    resize: none;
+    overflow-y: hidden;
+    background-color: rgba(0, 0, 0, 0);
+    height: fit-content;
+    color: var(--secondary-color);
+    font-size: 20px;
+    font-weight: 400;
+    text-align: top;
+    word-break: break-all;
+    word-wrap: break-word;
+    overflow-x: hidden;
+}
+
+#feedback-input::placeholder {
+    color: var(--secondary-color);
+}
+
+#submit-button {
+
+    margin-top: -1px;
+    padding: 0, 5px;
+    width: 90vw;
+    height: 36.6px;
+    background-color: rgba(0, 0, 0, 0);
+    border: 3px solid var(--secondary-color);
+    border-radius: 0 0 27.4px 27.4px;
+    font-size: 20px;
+    font-weight: 600;
+    
+    color: var(--secondary-color);
+    cursor: pointer;
+}
+
+#tip-box {
+    padding-bottom: 20px;
+    left: 5vw;
+    width: 90vw;
+    margin-top: 9.14px;
+    justify-items: left;
+}
+
+#tip-box p {
+    color: var(--secondary-color);
+    font-size: 15px;
+    font-weight: 600;
+    
+}
+</style>

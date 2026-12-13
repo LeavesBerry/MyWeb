@@ -1,0 +1,197 @@
+:root {
+	/* 设计参考视高：457px；原 1vh = 4.57px */
+	--design-vh: 4.57px;
+	--design-width: 1096.8px;
+	/* 457px * 2.4 */
+
+	--primary-color: #fff3d0;
+	--secondary-color: #3a251a;
+	--thirdary-color: #a7ba58;
+
+	--navbar-height: 36.56px;
+	--sidebar-width: 90px
+}
+
+* {
+	-webkit-tap-highlight-color: transparent;
+	touch-action: manipulation;
+}
+
+html.dark {
+	--primary-color: #22130c;
+	--secondary-color: #f8e6b4;
+	--thirdary-color: rgb(172, 221, 126);
+}
+
+@media (prefers-color-scheme: dark){
+	:root:not(.dark):not(.light) {
+		--primary-color: #22130c;
+		--secondary-color: #f8e6b4;
+		--thirdary-color: rgb(172, 221, 126);
+	}
+}
+
+html {
+	-ms-overflow-style: none;
+	scrollbar-width: thin;
+}
+
+::selection {
+	background: rgba(198, 198, 198, 0.7);
+	color: var(--secondary-color);
+}
+
+::-webkit-scrollbar {
+	width: 2px;
+}
+
+::-webkit-scrollbar-track {
+	background-color: var(--secondary-color);
+	width: 2px;
+}
+
+::-webkit-scrollbar-thumb {
+	background-color: var(--primary-color);
+	width: 2px;
+}
+
+body {
+	overflow-x: hidden;
+	background-color: var(--primary-color);
+	margin: 0;
+}
+
+input,
+button,
+textarea,
+label {
+	padding: 0%;
+	vertical-align: middle;
+	box-sizing: border-box;
+}
+
+input,input::placeholder,
+button,
+textarea,
+label,
+div,
+p,
+h1,h2,h3 {
+	font-family: 'HarmonyOSMy';
+}
+
+button {
+	cursor: pointer;
+	transition: transform  0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+button:active {
+	transform: scale(0.92);
+}
+
+#app {
+	position: relative;
+	min-height: 100dvh;
+	width: 100vw;
+	border: none;
+	overflow-x: hidden;
+	isolation: isolate;
+}
+
+.page {
+	position: relative;
+	top: var(--navbar-height);
+	height: fit-content;
+	display: flex;
+	align-items: center;
+	flex-direction: column;
+}
+
+.parent-prevent * {
+	pointer-events: none;
+}
+
+#page-filter {
+	position: fixed;
+	top: -10dvh;
+	left: -10vw;
+	width: 200vw;
+	height: 200dvh;
+	background: rgba(0, 0, 0, 0.25);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	z-index: 200;
+}
+
+.page-cover-slide-view {
+	position: fixed;
+	inset: 0;
+	width: 100vw;
+	min-height: 100dvh;
+	overflow: auto;
+	z-index: 9;
+	transform: translate3d(0, 0, 0);
+	backface-visibility: hidden;
+	contain: paint;
+	overflow-x: hidden;
+}
+
+.page-cover-slide-enter-active {
+	z-index: 20;
+	transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+}
+
+.page-cover-slide-enter-from {
+	transform: translate3d(0, 100%, 0);
+}
+
+.page-cover-slide-enter-to {
+	transform: translate3d(0, 0, 0);
+}
+
+.page-cover-slide-leave-active {
+	z-index: 10;
+	transition: none;
+}
+
+.page-cover-slide-leave-from,
+.page-cover-slide-leave-to {
+	transform: translate3d(0, 0, 0);
+}
+
+.tip {
+	position: relative;
+	z-index: 999;
+	margin-top: calc(var(--navbar-height) - 27.4px);
+	height: auto;
+	text-align: center;
+	color: var(--secondary-color);
+	display: inline-block;
+	line-height: 1;
+	padding: 5px 10px 5px 10px;
+	background-color: var(--primary-color);
+	border-radius: 4px;
+	border: 2px solid var(--secondary-color);
+	visibility: hidden;
+	transition: transform 0.2s ease-out,
+		background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.tip :hover {
+	background-color: #E6F4D9;
+	border-color: #629E2E;
+}
+
+.none-select {
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+.blank {
+	position: absolute;
+    bottom: -20px;
+    height: 20px;
+    width: 100%;
+	opacity: 0;
+}

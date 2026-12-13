@@ -1,0 +1,119 @@
+import { reactive } from "vue";
+import { pageState } from "./page";
+import api from "./api";
+import { navbarFuc } from "./navbar"
+import { apiRequest } from "./request";
+import { visitList } from "./route";
+import router from "../router";
+import MarkdownIt from 'markdown-it'
+import markdownItAttrs from 'markdown-it-attrs'
+import DOMPurify from 'dompurify'
+import { localDB } from "./cache";
+
+
+const fieldTypeConfig = {
+    "Email": "essay",
+    "Announce": "essay",
+    "Music": "music"
+}
+
+function disposeMarkDown(md) {
+    const mdPraser = new MarkdownIt().use(markdownItAttrs)
+    let mdHtml = ''
+    try {
+        const rawHtml = mdPraser.render(md)
+        mdHtml = DOMPurify.sanitize(rawHtml)
+        return mdHtml
+    } catch (e) {
+        return `<p class="tip>内容获取失败<br>由于:${e}</p>`
+    }
+}
+
+export const configModule = reactive({
+    isContentExpanded: false,
+    isConfigClosed: false,
+    contentTitle: "",
+    contentType: "",
+    contentDesc: "",
+    contentHtml: "",
+    contentId: null,
+
+    expandContainer() {
+        this.isConfigClosed = true
+        this.isContentExpanded = true
+        
+    },
+
+    async refreshColl() {
+        if(pageState.isCollected) {
+            await apiRequest.refreshColl(pageState.currentUrl,
+                pageState.currentTitle, pageState.currentType, 
+                pageState.currentDesc)
+        }
+    },
+
+    async hideContent() {
+        this.isContentExpanded = false;
+        setTimeout(() => {
+            this.isConfigClosed = false
+        }, 400);
+        await router.replace({
+            hash: ''
+        })
+        navbarFuc.initColl();
+        
+    },
+
+    async expandContent(id, field) {  
+        this.expandContainer()
+        await router.push({
+            hash: `#?config_index=${id}`
+        })
+        navbarFuc.initColl();
+        if (this.contentId !== id) {
+            let contentCache = await localDB.getCache(`${field}_content_cache_${id}`)
+            if (!contentCache) {
+                const res = await api.post(`/api/get${field}Content`, { id: id });
+                this.contentHtml = disposeMarkDown(res.data.main_md);
+                this.contentId = id;
+                this.contentTitle = res.data.title;
+                pageState.currentTitle = this.contentTitle + ' | 叶果的木屋';
+                pageState.currentDesc = this.contentDesc = res.data.desc;
+                pageState.currentType = this.contentType = fieldTypeConfig[field] ?? "other";        
+                
+                await localDB.setCache(`${field}_content_cache_${id}`, 
+                    {
+                        contentMd: res.data.main_md,
+                        contentTitle: this.contentTitle,
+                        contentDesc: res.data.desc,
+                        currentType: fieldTypeConfig[field] ?? "other"
+                    })
+            }
+            else {
+                contentCache = contentCache
+                this.contentHtml = disposeMarkDown(contentCache.contentMd);
+                this.contentId = id;
+                this.contentTitle = contentCache.contentTitle;
+                pageState.currentTitle =  this.contentTitle + ' | 叶果的木屋';
+                pageState.currentDesc = this.contentDesc = contentCache.contentDesc;
+                pageState.currentType = this.contentType = contentCache.contentType;
+            }
+        }
+        else {
+            pageState.currentTitle =  this.currentTitle + ' | 叶果的木屋';
+            pageState.currentDesc = this.currentDesc;
+            pageState.currentType = this.currentType;
+        }
+        await this.refreshColl()
+        if (pageState.currentUrl !== visitList.at(-1)) {
+            visitList.push({
+                url: pageState.currentUrl,
+                title: pageState.currentTitle,
+                type: pageState.currentType,
+                desc: pageState.currentDesc
+            });
+        }
+    },
+
+    
+})

@@ -1,0 +1,9 @@
+__pycache__/
+dist/
+node_modules/
+
+frontend/Leavesberry-project/public/font/
+frontend/Leavesberry-project/.vscode/
+
+backend/config.py
+.env

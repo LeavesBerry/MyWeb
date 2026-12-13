@@ -1,0 +1,101 @@
+.item-box {
+    position: absolute;
+    top: 0;
+    left: var(--sidebar-width);
+    width: calc(100vw - var(--sidebar-width));
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.no-item-tip {
+    position: relative;
+    top: 173.6px;
+    font-size: 20px;
+    color: var(--secondary-color);
+    font-weight: 400;
+}
+
+.item {
+    width: calc(100vw - var(--sidebar-width) - 15px);;
+    background-color: var(--primary-color);
+    box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
+    border: 0.5px solid #b09b5d;
+    position: relative;
+    margin-top: 27.4px;
+    display: flex;
+    border-radius: 9.1px;
+    text-decoration: none;
+    z-index: 2;
+    overflow: hidden;
+    user-select: none;
+    cursor: pointer;
+    transition: transform  0.2s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.item:active {
+	transform: scale(0.96);
+}
+
+.item-title {
+    width: 90%;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow-x: hidden;
+    line-height: 30px;
+    height: 30px;
+    font-size: 27.4px;
+    color: var(--secondary-color);
+    font-weight: 800;
+    position: relative;
+    top: 15%;
+    left: 7%;
+}
+
+.item-desc {
+    width: 90%;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    line-height: 20px;
+    height: 20px;
+    font-size: 18.3px;
+    color: var(--secondary-color);
+    font-weight: 400;  
+    position: absolute;
+    top: 55%;
+    left: 7%;
+}
+
+.refresh-tip {
+    display: flex;
+    font-size: 20px;
+    color: var(--secondary-color);
+    font-weight: 400;
+    padding-top: 27.2px;
+    padding-bottom: 27.2px;
+}
+
+.content-container {
+    position: relative;
+    top: 2vh;
+    left: 0;
+    width: 95vw;
+    box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
+    background-color: var(--primary-color);
+    border-radius: 27.2px;
+    transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+}
+
+@media (min-width: 1px) and (orientation: portrait) {
+	.item-desc {
+		position: absolute;
+		top: 42%;
+	}
+}
