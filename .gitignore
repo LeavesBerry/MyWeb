@@ -4,6 +4,7 @@ node_modules/
 
 frontend/Leavesberry-project/public/font/
 frontend/Leavesberry-project/.vscode/
+.vscode/
 
 backend/config.py
 .env
