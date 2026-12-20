@@ -78,7 +78,7 @@ async function getAllAnnoInfo() {
 		const res = await api.get('/api/getAllAnnoInfo')
 
 		applyAnnoList(res.data)
-		await localDB.setCache('anno_info_cache', res.data)
+		await localDB.setCache('anno_info_cache', res.data, 24*60*60*1000)
 	}
 	const raw = await localDB.getCache('anno_info_cache', true)
 	if (raw) {

@@ -21,10 +21,10 @@
       </span>
       <!-------------线条-------------->
       <svg width="100%" height="100%" class="menu-line">
-        <line x1="27.2px" y1="11px" x2="250px" y2="11px" stroke="currentColor" stroke-width="1" />
-        <line x1="10px" y1="27.42px" x2="10px" y2="392px" stroke="currentColor" stroke-width="1" />
-        <line x1="268px" y1="27.42px" x2="268px" y2="392px" stroke="currentColor" stroke-width="1" />
-        <line x1="27.2px" y1="410px" x2="250" y2="410px" stroke="currentColor" stroke-width="1" />
+        <line x1="26px" y1="11px" x2="254px" y2="11px" stroke="currentColor" stroke-width="1" />
+        <line x1="10px" y1="26px" x2="10px" y2="396px" stroke="currentColor" stroke-width="1" />
+        <line x1="268px" y1="26px" x2="268px" y2="396px" stroke="currentColor" stroke-width="1" />
+        <line x1="26px" y1="409px" x2="254px" y2="409px" stroke="currentColor" stroke-width="1" />
         <line x1="10px" y1="100px" x2="268px" y2="100px" stroke="currentColor" stroke-width="1" />
       </svg>
 
@@ -157,16 +157,15 @@ const xpProgress = computed(() => {
     border-radius: 3.6px;
     transition: transform 0.5s cubic-bezier(0.34,1.2,0.64,1);
     transform-origin: left top;
+    z-index: 23;
 }
 
 #menu-box.folded {
     transform: scale(0.09, 0.06);
-    z-index: 23;
     opacity: 0;
 }
 
 #menu-box.unfolded {
-    z-index: 21;
     transform: scale(0.8);
     opacity: 1;
 }
@@ -229,12 +228,21 @@ const xpProgress = computed(() => {
 }
 
 .menu-star {
-    position: absolute;
-    transform-origin: center;
-    color: var(--thirdary-color);
-    width: 24px;
-    height: 24px;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  color: var(--thirdary-color);
 }
+
+.navbar-function-icon {
+  width: 24px;
+  height: 24px;
+}
+
 
 .menu-line {
     color: var(--thirdary-color);
@@ -242,8 +250,8 @@ const xpProgress = computed(() => {
 
 .s1 { top: -0.66px; left: 6px; }
 .s2 { top: -0.66px; right: 6px; }
-.s3 { top: 6px; left: -1.26px; }
-.s4 { top: 6px; right: -1.26px; }
+.s3 { top: 6.8px; left: -1.26px; }
+.s4 { top: 6.8px; right: -1.26px; }
 .s5 { bottom: 6.8px; left: -1.26px; }
 .s6 { bottom: -0.66px; left: 6px; }
 .s7 { bottom: -0.66px; right: 6px; }

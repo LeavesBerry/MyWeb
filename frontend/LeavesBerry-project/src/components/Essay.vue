@@ -76,7 +76,8 @@ function applyEssayList(data, page) {
     }
 
 	currentConfig.value = page % 2 == 0 ? list.slice(10, 11) : list.slice(0 ,10)
-    currentPage.value = page
+    currentPage.value = page;
+    targetPage.value = page;
 
 }
 
@@ -158,6 +159,7 @@ onMounted(async() => {
     border-radius: 4px 0 0 4px;
     padding: 0 3px;
     background-color: #dacfb1c6;
+    color: var(--secondary-color);
 }
 
 .jump-page-button {
@@ -172,7 +174,7 @@ onMounted(async() => {
 }
 
 .jump-page-button:disabled {
-    background-color: #b4ad98;
+    background-color: #dacfb1c6;
 }
 
 #jump-forward-button {
@@ -193,6 +195,12 @@ onMounted(async() => {
     font-size: 10px;
     text-align: center;
     color: var(--primary-color);
+    border: 2px solid var(--secondary-color);
+    border-left: none;
+}
+
+#jump-target-button:disabled {
+    color: var(--secondary-color);
 }
 
 @media (min-width: 1px) and (orientation: portrait) {

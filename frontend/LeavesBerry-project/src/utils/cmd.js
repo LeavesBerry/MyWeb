@@ -5,7 +5,6 @@ import { menuFuc } from "./menu"
 import { navbarFuc } from "./navbar"
 import { userState } from "./user"
 import { ROOTPATH } from "../router"
-import { visitList } from "./route"
 import { localDB } from "./cache"
 
 const { goPage } = useGoPage()
@@ -61,7 +60,6 @@ export const cmdHandler = {
             menu: menuFuc,
             page: pageState,
             user: userState,
-            visit: visitList
         }
         const targetState = printableObject[item]
         if (!targetState) {

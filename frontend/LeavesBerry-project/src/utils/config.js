@@ -3,7 +3,6 @@ import { pageState } from "./page";
 import api from "./api";
 import { navbarFuc } from "./navbar"
 import { apiRequest } from "./request";
-import { visitList } from "./route";
 import router from "../router";
 import MarkdownIt from 'markdown-it'
 import markdownItAttrs from 'markdown-it-attrs'
@@ -105,14 +104,6 @@ export const configModule = reactive({
             pageState.currentType = this.currentType;
         }
         await this.refreshColl()
-        if (pageState.currentUrl !== visitList.at(-1)) {
-            visitList.push({
-                url: pageState.currentUrl,
-                title: pageState.currentTitle,
-                type: pageState.currentType,
-                desc: pageState.currentDesc
-            });
-        }
     },
 
     

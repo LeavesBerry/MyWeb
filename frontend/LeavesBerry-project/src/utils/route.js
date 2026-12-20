@@ -6,28 +6,8 @@ import { pageState, updatePageInfo } from "./page";
 import { userState } from "./user";
 import { apiRequest } from "./request";
 import { navbarFuc } from "./navbar";
-import { showTips, tip } from "./base";
-
-export let visitList = [];
-let timer = null;
-
-async function submitVisitList() {
-    if (!userState.isLogined || visitList.length == 0) return;
-    try {
-        await apiRequest.submitVisitList(visitList);
-        visitList = [];
-    }
-    catch (e) {
-        console.log(e);
-    }
-}
-
-export function startTimer() {
-    if (timer) clearInterval(timer);
-    timer = setInterval(() => {
-        submitVisitList();
-    }, 60000);
-}
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
 
 export function routeListener() {
     const route = useRoute();
@@ -43,6 +23,11 @@ export function routeListener() {
     );
 }
 
+NProgress.configure({
+    showSpinner: false,
+    trickleSpeed: 100,
+    minimum: 0.1
+})
 /**
  * 在 router.push() 之前把目标 /:page 页面组件加载完成。
  * 这里只等待组件 chunk，不等待页面里的 API、图片等资源。
@@ -50,18 +35,11 @@ export function routeListener() {
 async function prepareTargetPage(target) {
     const resolved = router.resolve(target);
 
+    NProgress.start()
     if (resolved.name === "AutoPage") {
-        tip.tipText = 'Loading...'
-        tip.tipStyle = {
-            visibility: 'visible',
-            transform: `translateY(32px)`
-        }
         await preloadPageComponent(resolved.params.page);
-        tip.tipStyle = {
-            visibility: 'hidden',
-            transform: 'none'
-        }
     }
+    NProgress.done()
 }
 
 export function useHashDetail(field) {
@@ -113,17 +91,9 @@ export function useGoPage() {
             //    此时 transition 中的新节点已经包含目标页面 DOM。
             await nextTick();
 
-            if (url !== visitList.at(-1)) {
-                visitList.push({
-                    url: pageState.currentUrl,
-                    title: pageState.currentTitle,
-                    type: pageState.currentType,
-                    desc: pageState.currentDesc
-                });
-            }
-
             return true;
         } catch (e) {
+            NProgress.done()
             console.error("Navigation failed:", e);
             return false;
         }
@@ -132,14 +102,6 @@ export function useGoPage() {
 
     function backPage() {
         router.back();
-        if (pageState.currentUrl !== visitList.at(-1)) {
-            visitList.push({
-                url: pageState.currentUrl,
-                title: pageState.currentTitle,
-                type: pageState.currentType,
-                desc: pageState.currentDesc
-            });
-        }
     }
 
     async function goPageByName(routeName, params) {

@@ -2,7 +2,7 @@
     <div id="login-window" :style="loginModule.window">
       <!--复用visitorEntry属性更为方便-->
       <div id="enter-tip" :style="loginModule.visitorEntry">
-        <p>-----选择您进入本站的方式-----</p>
+        <p>----你希望以何种身份访问----</p>
       </div>
 
       <!-------------访客登录-------------->    
@@ -73,13 +73,12 @@ import { loginModule } from '../utils/index.js';
 }
 
 .entry-person__neck {
-    top: 15vh;
-    left: 7.8vh;
+    top: 15.6vh;
+    left: 8.0vh;
     width: 3.8vh;
     height: 3vh;
     border-radius: 0 0 6vh 6vh;
     z-index: 1;
-    overflow: hidden;
 }
 
 .entry-person__neck::after {
@@ -90,6 +89,7 @@ import { loginModule } from '../utils/index.js';
     width: 6vh;
     height: 4vh;
     border-radius: 50%;
+    clip-path: polygon(0% 46%, 68% 46%, 68% 100%, 0% 100%);
 }
 
 .entry-person--visitor .entry-person__neck {
@@ -152,10 +152,9 @@ import { loginModule } from '../utils/index.js';
     left: calc(50vw - 40vh);
     height: 50vh;
     width: 80vh;
-    background-color: #5A191B;
-    border-radius: 5vh;
-    border-color: var(--secondary-color);
-    border-width: 0.5vh;
+    border-radius: 5px;
+    background-color: #360f10;
+    border: 3px solid var(--primary-color);
     padding: 28vh 0 0 0;
     display: none;
     z-index: 999;
@@ -169,12 +168,12 @@ import { loginModule } from '../utils/index.js';
 }
 
 #identification {
-    margin-top: 2vh;
-    height: 30vh;
+    margin-top: 4vh;
+    height: auto;
     color: var(--secondary-color);
     font-size: 5vh;
     font-weight: 800;
-    
+    letter-spacing: 20%;
     text-align: center;
 }
 
@@ -201,7 +200,7 @@ import { loginModule } from '../utils/index.js';
     width: 37.2vh;
     height: 50vh;
     background-color: var(--primary-color);
-    border-radius: 3vh;
+    border-radius: 2px;
 }
 
 #visitor-sign {
@@ -218,7 +217,7 @@ import { loginModule } from '../utils/index.js';
     top: 2vh;
     width: 37.2vh;
     height: 50vh;
-    border-radius: 3vh;
+    border-radius: 2px;
     background-color: var(--primary-color);
     transform-origin: 100% 100%;
     transition: transform 0.4s cubic-bezier(0.34,1.4,0.64,1);

@@ -53,7 +53,7 @@ async function getProto() {
                 await localDB.setCache("proto_cache", {
                     sum: toRaw(protoSumList.value),
                     detail: toRaw(protoDetail.value)
-                })
+                }, 7*24*60*60*1000)
             }    
         }    
     }

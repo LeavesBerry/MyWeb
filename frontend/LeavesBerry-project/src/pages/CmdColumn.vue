@@ -67,7 +67,7 @@ async function getAllCmdInfo() {
 			const res = await fetch('/text/cmd_column.json')
 			const data = await res.json()
 			applyCmdList(data)		
-			localDB.setCache("cmd_info_cache", data)
+			localDB.setCache("cmd_info_cache", data, 7*24*60*60*1000)
 		} catch {
 			const res = await apiRequest.getTextResourse("cmdInfoList")
 

@@ -1,5 +1,5 @@
 import { reactive } from "vue";
-import { startTimer, routeListener } from "./route";
+import { routeListener } from "./route";
 import { updateAspectRatio } from "./base";
 import { navbarFuc } from "./navbar";
 
@@ -82,7 +82,6 @@ export const pageMetaConfig = {
 
 export async function initPage() {
     routeListener()
-    startTimer()
     updateAspectRatio()
     await navbarFuc.initTheme()
 }
