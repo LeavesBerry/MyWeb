@@ -21,10 +21,10 @@
       </span>
       <!-------------线条-------------->
       <svg width="100%" height="100%" class="menu-line">
-        <line x1="26px" y1="11px" x2="254px" y2="11px" stroke="currentColor" stroke-width="1" />
-        <line x1="10px" y1="26px" x2="10px" y2="396px" stroke="currentColor" stroke-width="1" />
+        <line x1="23px" y1="11.2px" x2="254px" y2="11.2px" stroke="currentColor" stroke-width="1" />
+        <line x1="10.6px" y1="26px" x2="10.6px" y2="396px" stroke="currentColor" stroke-width="1" />
         <line x1="268px" y1="26px" x2="268px" y2="396px" stroke="currentColor" stroke-width="1" />
-        <line x1="26px" y1="409px" x2="254px" y2="409px" stroke="currentColor" stroke-width="1" />
+        <line x1="23px" y1="409px" x2="254px" y2="409px" stroke="currentColor" stroke-width="1" />
         <line x1="10px" y1="100px" x2="268px" y2="100px" stroke="currentColor" stroke-width="1" />
       </svg>
 
@@ -157,17 +157,18 @@ const xpProgress = computed(() => {
     border-radius: 3.6px;
     transition: transform 0.5s cubic-bezier(0.34,1.2,0.64,1);
     transform-origin: left top;
-    z-index: 23;
 }
 
 #menu-box.folded {
     transform: scale(0.09, 0.06);
     opacity: 0;
+    z-index: 23;
 }
 
 #menu-box.unfolded {
     transform: scale(0.8);
     opacity: 1;
+    z-index: 21;
 }
 
 #menu-button-box {
@@ -180,17 +181,19 @@ const xpProgress = computed(() => {
     transition: width 0.5s cubic-bezier(0.34,1.2,0.64,1),
      height 0.5s cubic-bezier(0.34,1.2,0.64,1);
     transform-origin: left top;
-    z-index: 21;
+    pointer-events: none;
 }
 
 #menu-button-box.folded {
       width: 24px;
       height: 24px;
+      z-index: 21;
 }
 
 #menu-button-box.unfolded {
     width: 225.5px;
     height: 338.8px;
+    z-index: 23;
 }
 
 .menu-button {

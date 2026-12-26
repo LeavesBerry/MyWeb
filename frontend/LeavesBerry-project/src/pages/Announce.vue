@@ -122,19 +122,17 @@ onMounted(async () => {
 	overflow: hidden;
 	position: absolute;
 	right: 10%;
-	top: 50%;
-	font-size: 18.3px;
-	color: #706048;
+	top: 60%;
+	line-height: 30px;
+	font-size: 28px;
+	color: #C9A886;
 }
 
 .item {
-	height: 91.4px;
+	height: 200px;
 }
 
 @media (min-width: 1px) and (orientation: portrait) {
-	.item {
-		height: 137.1px;
-	}
 	#anno-date {
 		position: absolute;
 		left: 7%;

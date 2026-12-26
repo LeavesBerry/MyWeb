@@ -1,5 +1,5 @@
 import api from "./api";
-import { showTips } from "./base";
+import { showTips } from "./basis";
 import { userModule } from "./user";
 
 const COLL_CLIENT_ID =

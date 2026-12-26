@@ -138,7 +138,7 @@ onMounted(async() => {
 
 .item {
     width: 90vw;
-	height: 91.4px;
+	height: 200px;
 }
 
 #page-jump {

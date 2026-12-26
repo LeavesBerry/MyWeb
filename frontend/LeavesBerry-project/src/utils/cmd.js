@@ -1,5 +1,5 @@
 import { useGoPage } from "./route"
-import { showTips, createQRCode, copyText } from "./base"
+import { showTips, createQRCode, copyText } from "./basis"
 import { pageState } from "./page"
 import { menuFuc } from "./menu"
 import { navbarFuc } from "./navbar"

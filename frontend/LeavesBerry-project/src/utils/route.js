@@ -2,12 +2,10 @@ import { nextTick, watch, onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router";
 import router, { preloadPageComponent } from "../router";
 import { configModule } from "./config";
-import { pageState, updatePageInfo } from "./page";
-import { userState } from "./user";
-import { apiRequest } from "./request";
+import { updatePageInfo } from "./page";
 import { navbarFuc } from "./navbar";
 import NProgress from 'nprogress'
-import 'nprogress/nprogress.css'
+
 
 export function routeListener() {
     const route = useRoute();
@@ -23,15 +21,6 @@ export function routeListener() {
     );
 }
 
-NProgress.configure({
-    showSpinner: false,
-    trickleSpeed: 100,
-    minimum: 0.1
-})
-/**
- * 在 router.push() 之前把目标 /:page 页面组件加载完成。
- * 这里只等待组件 chunk，不等待页面里的 API、图片等资源。
- */
 async function prepareTargetPage(target) {
     const resolved = router.resolve(target);
 

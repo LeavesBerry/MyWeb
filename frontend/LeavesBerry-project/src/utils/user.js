@@ -1,5 +1,5 @@
 import { reactive } from "vue"
-import { showTips } from "./base"
+import { showTips } from "./basis"
 import { disposeReturn, apiRequest } from "./request"
 import { pageState } from "./page"
 import { navbarFuc } from "./navbar"
@@ -12,6 +12,7 @@ import {
 } from "./persist"
 import { ROOTPATH } from "../router"
 import { localDB } from "./cache"
+import NProgress from "nprogress"
 
 const DEFAULT_USER_INFO = {
     isLogined: false,
@@ -137,9 +138,11 @@ export const loginModule = reactive({
         pageState.showFilter = false
     },
     async visitorEnter() {
+        NProgress.start()
         await updatePersistFields(userState, { ...VISITOR_USER_INFO }, persistConfig)
         showTips("您已以访客身份进入")
         this.closeLoginWindow()
+        NProgress.done()
     },
     memberEnter() {
         this.memberEntry = { transform: "scale(2.04,1)" }
@@ -169,9 +172,14 @@ export const loginModule = reactive({
             password:
                 this.inputPw
         }
-        const res =
-            await apiRequest.login(data)
+        NProgress.start()
+        this.rechoose()
+        this.closeLoginWindow()
+        const res = await apiRequest.login(data)
         if (disposeReturn(res)) {
+            showTips(`登录失败,由于${res.error}`)
+            this.openLoginWindow();
+            this.memberEnter();
             return
         }
         await userModule.setToken(
@@ -180,8 +188,7 @@ export const loginModule = reactive({
         await userModule.initUser({
             forceRefresh: true
         })
-        this.rechoose()
-        this.closeLoginWindow()
+        NProgress.done()
     },
     async logout() {
         try {

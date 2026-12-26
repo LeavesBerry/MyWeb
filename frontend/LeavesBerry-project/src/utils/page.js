@@ -1,6 +1,6 @@
 import { reactive } from "vue";
 import { routeListener } from "./route";
-import { updateAspectRatio } from "./base";
+import { updateAspectRatio } from "./basis";
 import { navbarFuc } from "./navbar";
 
 // 页面状态

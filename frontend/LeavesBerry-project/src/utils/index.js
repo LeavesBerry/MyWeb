@@ -1,4 +1,4 @@
-export * from './base'
+export * from './basis'
 export * from './user'
 export * from './page'
 export * from './sidebar'

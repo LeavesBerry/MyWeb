@@ -7,10 +7,20 @@ import axios from 'axios'
 import { api, refreshApi } from './utils/api.js'
 import { userState, updatePersistFields, persistConfig, loginModule } from './utils/index.js'
 
-import './assets/base.css'
+import './assets/basis.css'
 import './assets/config.css'
 
+import NProgress from 'nprogress'
+import 'nprogress/nprogress.css'
 
+// ------------------------------
+// 进度条
+// ------------------------------
+NProgress.configure({
+    showSpinner: false,
+    trickleSpeed: 100,
+    minimum: 0.1
+})
 
 const app = createApp(App)
 const head = createHead()

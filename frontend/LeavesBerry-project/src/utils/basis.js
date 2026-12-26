@@ -5,8 +5,6 @@ import { menuFuc } from "./menu";
 import { localDB } from "./cache";
 import * as QRCode from "qrcode"
 
-
-
 // ------------------------------
 // 常量
 // ------------------------------
@@ -15,6 +13,7 @@ export const isPortrait = ref(false)
 export function updateAspectRatio() {
     isPortrait.value = window.innerHeight > window.innerWidth;
 }
+
 // ------------------------------
 // 工具函数
 // ------------------------------

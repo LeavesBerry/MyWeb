@@ -204,7 +204,7 @@ onUnmounted(() => {
 
 <style scoped>
 .item {
-	height: 91.4px;
+	height: 200px;
 }
 
 #colls-function-box {
@@ -250,9 +250,6 @@ onUnmounted(() => {
 }
 
 @media (min-width: 1px) and (orientation: portrait) {
-	.item {
-		height: 137px;
-	}
 	#colls-function-box {
 		position: absolute;
 		left: 6.4%;

@@ -1,6 +1,6 @@
 import { computed, nextTick} from "vue"
 import { apiRequest, disposeReturn, getCollClientId } from "./request"
-import { showTips, copyText, createQRCode, du, readLocalArray, sleep, isPortrait } from "./base"
+import { showTips, copyText, createQRCode, du, readLocalArray, sleep, isPortrait } from "./basis"
 import { pageState, updatePageInfo } from "./page"
 import { cmdHandler } from "./cmd"
 import { userState } from "./user"

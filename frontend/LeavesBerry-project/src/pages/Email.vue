@@ -225,16 +225,15 @@ onUnmounted(() => {
 	text-align: right;
     white-space: nowrap;
     text-overflow: ellipsis;
-	overflow: hidden;
 	position: absolute;
 	right: 10%;
-	top: 50%;
-	font-size: 18.3px;
+	top: 60%;
+	font-size: 28px;
 	color: #706048;
 }
 
 .item {
-	height: 91.4px;
+	height: 200px;
 }
 
 #email-title-input {
@@ -361,9 +360,6 @@ onUnmounted(() => {
 }
 
 @media (min-width: 1px) and (orientation: portrait) {
-	.item {
-		height: 137.1px;
-	}
 	#email-date {
 		position: absolute;
 		left: 7%;

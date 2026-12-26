@@ -76,7 +76,7 @@
         <button class="navbar-function-button" id="share-button" @click="navbarFuc.toggleShare"
           :style="pageState.shareStyle">
           <svg class="navbar-function-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true" style="transform: translateY(3%) scale(0.93);" v-if="pageState.isShareClosed">
+            aria-hidden="true" v-if="pageState.isShareClosed">
             <path d="M18 8a3 3 0 1 0-2.83-4A3 3 0 0 0 15 5c0 .18.02.35.05.52L8.91 9.1A3 3 0 0 0 7 8.4a3 3 0 1 0 1.91 5.31l6.14 3.58A3 3 0 0 0 15 18a3 3 0 1 0 .95-2.18L9.8 12.24A3.2 3.2 0 0 0 10 11c0-.43-.09-.84-.25-1.21l6.12-3.57A3 3 0 0 0 18 8Z"
               fill="currentColor"></path>
           </svg>
@@ -108,7 +108,7 @@
         <button class="navbar-function-button" id="collect-button"
           :style="{ color: pageState.isCollected ? 'var(--thirdary-color)' : '' }"
           @click="navbarFuc.toggleColl" aria-label="收藏">
-          <svg class="navbar-function-icon" viewBox="0 0 23 23" aria-hidden="true">
+          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2.8C12.8 7.8 16.2 11.2 21.2 12C16.2 12.8 12.8 16.2 12 21.2C11.2 16.2 7.8 12.8 2.8 12C7.8 11.2 11.2 7.8 12 2.8Z"
               fill="currentColor"></path>
           </svg>
@@ -116,7 +116,7 @@
         <!-------------截图-------------->
         <button class="navbar-function-button" id="scrshot-button"
           @click="navbarFuc.createScreenshot" aria-label="截图">
-          <svg class="navbar-function-icon" viewBox="0 0 26 23" aria-hidden="true">
+          <svg class="navbar-function-icon" viewBox="0 0 24 24" aria-hidden="true">
             <rect x="4.5" y="4.5" width="15" height="15" rx="0.8"
               fill="none" stroke="currentColor" stroke-width="2"></rect>
             <path d="M19.5 4.5V19.5H4.5Z" fill="currentColor"></path>
@@ -235,12 +235,21 @@ const cmdOutputBox = ref(null)
     display: grid;
     place-items: center;
     overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .navbar-function-icon {
     display: block;
-    width: 13.7px;
-    height: 13.7px;
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    transform-origin: center;
+    transform: scale(0.7);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: none;
 }
 

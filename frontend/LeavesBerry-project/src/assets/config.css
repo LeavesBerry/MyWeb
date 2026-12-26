@@ -19,9 +19,8 @@
 
 .item {
     width: calc(100vw - var(--sidebar-width) - 15px);;
-    background-color: var(--primary-color);
-    box-shadow: 8px 10px 25px rgb(180, 145, 80, 1);
-    border: 0.5px solid #b09b5d;
+    background-color: #6B4F3A;
+    box-shadow: 8px 10px 25px rgb(126, 102, 56);
     position: relative;
     margin-top: 27.4px;
     display: flex;
@@ -43,14 +42,14 @@
     text-align: left;
     white-space: nowrap;
     text-overflow: ellipsis;
-    overflow-x: hidden;
-    line-height: 30px;
-    height: 30px;
-    font-size: 27.4px;
-    color: var(--secondary-color);
+    overflow: hidden;
+    line-height: 50px;
+    height: 50px;
+    font-size: 50px;
+    color: #FFF7E6;
     font-weight: 800;
     position: relative;
-    top: 15%;
+    top: 20%;
     left: 7%;
 }
 
@@ -60,13 +59,13 @@
     white-space: nowrap;
     text-overflow: ellipsis;
     overflow: hidden;
-    line-height: 20px;
-    height: 20px;
-    font-size: 18.3px;
-    color: var(--secondary-color);
+    line-height: 28px;
+    height: 28px;
+    font-size: 28px;
+    color: #E8D7C0;
     font-weight: 400;  
     position: absolute;
-    top: 55%;
+    top: 60%;
     left: 7%;
 }
 
@@ -96,6 +95,6 @@
 @media (min-width: 1px) and (orientation: portrait) {
 	.item-desc {
 		position: absolute;
-		top: 42%;
+		top: 48%;
 	}
 }
